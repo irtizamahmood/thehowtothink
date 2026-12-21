@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Should I Build</title>
+<meta name="claude:search" content="Should I Build, a free How to Think tool and startup readiness quiz. You type your startup idea, pick the kind of company, slide in your pay, savings and costs, and answer five honest questions one screen at a time. It shows the price of your idea, your runway, how ready you are, what you would need to raise over five years and your bottlenecks in order, and Claude writes a short personal take you can question. Results come as small tiles with line icons. Dark poster style with big type, a green accent and story slides to share.">
+<meta name="description" content="A free How to Think tool. Tell it your idea, answer a few honest questions, and see what building it would really cost you, how ready you are and where to begin.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://thehowtothink.com/build/">
+<meta property="og:url" content="https://thehowtothink.com/build/">
+<meta property="og:image" content="https://thehowtothink.com/build/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="How to Think">
+<meta property="og:title" content="Should I Build?">
+<meta property="og:description" content="Tell it your idea. See what building it would really cost you, how ready you are and where to begin. A free How to Think tool.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@700;900&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--g:#121212;--deep:#0B0B0B;--paper:#F4F2EE;--soft:#B9B6AE;--dim:#8D8A84;--card:#181818;--line:rgba(244,242,238,.14);--ink:#111111;--acc:#22C55E;--d:'Gabarito','Arial Black',Arial,sans-serif;--b:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--g);color:var(--paper);font:400 17px/1.55 var(--b);overflow-x:clip}
+a{color:inherit} button,input,textarea{font:inherit;color:inherit} [hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.disp{font-family:var(--d);font-weight:900;text-transform:uppercase;letter-spacing:-.015em;line-height:1.02}
+.bar{background:var(--acc);color:var(--ink);padding:.04em .14em 0;display:inline-block;line-height:1}
+.cur{display:inline-block;position:relative;width:.3em;height:1.08em;vertical-align:-.14em;margin-left:.07em;animation:blink 1s steps(1) infinite}
+.cur::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:.07em;margin-left:-.035em;background:currentColor}
+.cur::after{content:"";position:absolute;inset:0;border-top:.07em solid;border-bottom:.07em solid}
+@keyframes blink{50%{opacity:0}} @keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;min-height:44px;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:none;color:var(--paper)} .btn:hover{border-color:var(--soft)}
+.go{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;background:var(--acc);color:var(--ink);padding:17px 26px;min-height:58px;font:900 20px/1 var(--d);text-transform:uppercase;cursor:pointer} .go:disabled{opacity:.35;cursor:default} .go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.tool{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;min-height:40px;padding:8px 12px;font-weight:700;font-size:14px;cursor:pointer} .tool:hover{border-color:var(--soft)} .tool svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fine{font-size:14px;color:var(--dim);margin:14px 0 0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px} [tabindex="-1"]:focus{outline:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-view="quiz">
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:14px;padding-bottom:10px;--claude-color:#F4F2EE;--claude-background:transparent;--claude-radius:0;--claude-height:40px;--claude-font-family:'Schibsted Grotesk',system-ui,sans-serif}
+.logo{font-size:16px;white-space:nowrap;margin-right:auto} .logo .bar{font-size:.82em;margin-left:.3em}
+.prog{display:flex;gap:4px} .prog i{flex:1;height:3px;background:rgba(244,242,238,.16);transition:background .3s} .prog i.done{background:var(--paper)} .prog i.now{background:var(--acc)}
+@media (max-width:420px){.logo{font-size:14px}}
+</style>
+<claude-header class="top wrap">
+  <span class="logo disp" aria-label="How to Think About Startups">How to think<span class="bar">About startups</span><span class="cur" aria-hidden="true"></span></span>
+  <button type="button" class="tool" id="back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Back</button>
+  <button type="button" class="tool" id="over" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg>Start over</button>
+</claude-header>
+<div class="prog wrap" id="prog" aria-hidden="true"></div>
+
+<main>
+<style>
+.scr{max-width:820px;margin:0 auto;padding:26px max(20px,env(safe-area-inset-right)) 40px max(20px,env(safe-area-inset-left));min-height:calc(100dvh - 120px);display:flex;flex-direction:column;justify-content:center}
+.scr.wide{max-width:1120px}
+.in{animation:rise .4s cubic-bezier(.2,.7,.3,1) both}
+.kick{font:900 14px/1 var(--d);text-transform:uppercase;color:var(--dim);margin:0 0 14px}
+.qh{font-size:clamp(36px,7.2vw,68px);margin:0 0 12px;overflow-wrap:break-word}
+.qs{color:var(--soft);font-size:19px;margin:0 0 24px;max-width:640px}
+.quip{display:flex;gap:12px;align-items:flex-start;min-height:30px;margin:20px 0 0;font-size:19px;font-weight:500;max-width:680px}
+.quip::before{content:"";flex:none;width:12px;height:12px;background:var(--acc);margin-top:9px}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}
+.link{border:0;background:none;color:var(--soft);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0;min-height:44px;font-size:16px}
+.next{min-height:52px;padding:12px 22px;font-size:17px}
+</style>
+
+<style>
+.hero{font-size:clamp(60px,14.5vw,150px);margin:0}
+.lead{font-size:20px;color:var(--soft);max-width:640px;margin:20px 0 28px} .lead b{color:var(--paper);font-weight:600}
+.idea-l{display:block;font:900 22px/1.1 var(--d);text-transform:uppercase;margin:0 0 10px}
+#idea{display:block;width:100%;resize:none;overflow:hidden;border:1px solid var(--line);background:var(--card);padding:16px 18px;font:600 22px/1.35 var(--b);min-height:64px;outline:none}
+#idea:focus{border-color:var(--acc)} #idea::placeholder{color:#6E6B66}
+.ihint{font-size:15px;color:var(--dim);margin:8px 0 0} .ihint.warn{color:var(--acc)}
+</style>
+<section class="scr" id="s-idea" data-scr>
+  <h1 class="hero disp">Should I <span class="bar">build?</span><span class="cur" aria-hidden="true"></span></h1>
+  <p class="lead"><b>Every idea is brilliant. Not every founder is ready.</b> Tell me yours, answer a few honest questions, and I’ll show you what building it would really cost you and where to begin.</p>
+  <form id="idea-f" autocomplete="off">
+    <label class="idea-l" for="idea">What’s your idea?</label>
+    <textarea id="idea" rows="1" maxlength="280" placeholder="Airbnb, but for boats"></textarea>
+    <p class="ihint" id="idea-hint">One line is enough.</p>
+    <div class="nav"><button class="go" id="idea-go" type="submit">Let’s find out <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button type="button" class="link" id="no-idea">I don’t have one yet</button></div>
+  </form>
+  <p class="quip" id="idea-quip" hidden></p>
+  <p class="fine">Free. About a minute. Nothing to sell.</p>
+</section>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.card-o{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;border:1px solid var(--line);background:var(--card);padding:16px;min-height:104px;cursor:pointer;transition:border-color .15s,background .15s}
+.card-o:hover{border-color:var(--soft)} .card-o b{font-size:18px;line-height:1.2} .card-o span{font-size:14px;color:var(--soft);line-height:1.35}
+.card-o em{font:900 11px/1 var(--d);font-style:normal;text-transform:uppercase;padding:4px 6px;background:var(--paper);color:var(--ink)}
+.card-o[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--ink)} .card-o[aria-pressed=true] span{color:var(--ink)}
+</style>
+<section class="scr" id="s-type" data-scr hidden>
+  <p class="kick" id="type-kick">2 of 8</p>
+  <h2 class="qh disp" tabindex="-1" data-focus>What kind of company is it?</h2>
+  <p class="qs" id="type-s">Pick the closest. It sets your bottlenecks and how you would fund it.</p>
+  <div class="cards" id="types" role="group" aria-label="Kind of company"></div>
+  <p class="quip" id="type-quip" hidden></p>
+  <div class="nav"><button type="button" class="go next" id="type-next" hidden>Next</button></div>
+</section>
+
+<style>
+.mgrid{display:grid;gap:24px} @media (min-width:880px){.mgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;align-items:center}}
+.sl{border-bottom:1px solid var(--line);padding:4px 0 0}
+.sl-top{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.sl-top label{font-size:16px;color:var(--soft);min-width:96px}
+.num{display:inline-flex;align-items:baseline;font:700 28px/1.2 var(--b)} .num input{width:7ch;border:0;border-bottom:2px solid transparent;background:none;font:inherit;padding:0;outline:none} .num input:focus{border-bottom-color:var(--acc)}
+.sl-top small{color:var(--dim);font-size:15px}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:none;cursor:pointer;margin:0;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:linear-gradient(90deg,var(--acc) var(--p),rgba(244,242,238,.2) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;background:var(--acc);border:3px solid var(--g);border-radius:0}
+input[type=range]::-moz-range-track{height:4px;background:rgba(244,242,238,.2)} input[type=range]::-moz-range-progress{height:4px;background:var(--acc)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--acc);border:3px solid var(--g);border-radius:0}
+.tag{background:var(--acc);color:var(--ink);padding:24px 24px 22px}
+.tag-l{font:900 16px/1 var(--d);text-transform:uppercase;margin:0}
+.tag-n{font-size:clamp(54px,11vw,96px);margin:12px 0 8px;font-variant-numeric:tabular-nums}
+.tag-s{margin:0;font-size:16px;font-weight:500;line-height:1.45}
+.yseg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:16px;font-size:14px;font-weight:600}
+.yseg button{border:1.5px solid currentColor;background:none;min-width:44px;min-height:40px;font-weight:700;cursor:pointer;color:inherit}
+.yseg button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--acc)}
+.run{font-size:18px;margin:18px 0 0} .run b{color:var(--acc)}
+</style>
+<section class="scr wide" id="s-money" data-scr hidden>
+  <p class="kick">3 of 8</p>
+  <h2 class="qh disp" tabindex="-1" data-focus>Now, <span class="bar">the price.</span></h2>
+  <p class="qs">Starting means giving up your pay. Set these to your numbers. Rough is fine.</p>
+  <div class="mgrid">
+    <div>
+      <div class="sl"><div class="sl-top"><label for="pay">I earn</label><span class="num">$<input id="pay" inputmode="numeric" autocomplete="off"></span><small>a year, before tax</small></div><input type="range" id="pay-r" min="0" max="500000" step="5000" aria-label="Pay a year"></div>
+      <div class="sl"><div class="sl-top"><label for="saved">I’ve saved</label><span class="num">$<input id="saved" inputmode="numeric" autocomplete="off"></span><small>that I could live on</small></div><input type="range" id="saved-r" min="0" max="500000" step="5000" aria-label="Savings"></div>
+      <div class="sl"><div class="sl-top"><label for="spend">I spend</label><span class="num">$<input id="spend" inputmode="numeric" autocomplete="off"></span><small>a month</small></div><input type="range" id="spend-r" min="500" max="20000" step="250" aria-label="Spending a month"></div>
+      <p class="run" id="run"></p>
+    </div>
+    <div class="tag" aria-live="polite">
+      <p class="tag-l">Your idea costs you</p>
+      <p class="tag-n disp" id="tag-n">$0</p>
+      <p class="tag-s" id="tag-s"></p>
+      <div class="yseg" role="group" aria-label="Years to count"><span>Count</span><button type="button" data-yrs="3">3</button><button type="button" data-yrs="4">4</button><button type="button" data-yrs="5">5</button><span>years</span></div>
+    </div>
+  </div>
+  <div class="nav"><button type="button" class="go next" id="money-next">That’s me</button></div>
+</section>
+
+<style>
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);padding:16px 18px;min-height:66px;font-weight:600;font-size:21px;line-height:1.25;cursor:pointer;transition:border-color .15s,background .15s,transform .15s}
+.opt:hover{border-color:var(--soft)} .opt:active{transform:scale(.99)}
+.opt kbd{font:700 13px/1 var(--b);border:1px solid var(--line);padding:6px 8px;color:var(--dim);flex:none}
+.opt[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--ink)} .opt[aria-pressed=true] kbd{color:var(--ink);border-color:rgba(17,17,17,.35)}
+@media (hover:none){.opt kbd{display:none}}
+</style>
+<section class="scr" id="s-q" data-scr hidden>
+  <p class="kick" id="q-kick"></p>
+  <h2 class="qh disp" id="q-h" tabindex="-1" data-focus></h2>
+  <p class="qs" id="q-s"></p>
+  <div class="opts" id="q-opts" role="group"></div>
+  <p class="quip" id="q-quip" hidden></p>
+  <div class="nav"><button type="button" class="go next" id="q-next" hidden>Next</button></div>
+</section>
+
+<style>
+.think{cursor:pointer}
+.think-w{font-size:clamp(48px,11vw,104px);margin:0 0 28px}
+.tl{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.tl li{display:flex;gap:14px;align-items:center;font-size:20px;color:var(--dim);opacity:.3;transition:opacity .25s,color .25s}
+.tl li i{width:14px;height:14px;border:2px solid currentColor;flex:none;transition:background .2s,border-color .2s}
+.tl li.on{opacity:1;color:var(--paper)} .tl li.done i{background:var(--acc);border-color:var(--acc)}
+</style>
+<section class="scr think" id="s-think" data-scr hidden aria-live="polite" aria-label="Thinking">
+  <p class="think-w disp"><span id="think-word"></span><span class="cur" aria-hidden="true"></span></p>
+  <ul class="tl" id="think-list"></ul>
+  <p class="fine">Tap to skip.</p>
+</section>
+
+<style>
+.res{padding-top:18px;padding-bottom:30px}
+.v-route{color:var(--soft);font-size:18px;margin:6px 0 12px;max-width:860px;overflow-wrap:anywhere}
+.v-word{font-size:clamp(46px,10.5vw,112px);margin:0}
+.v-brief{font-size:clamp(21px,2.6vw,27px);font-weight:600;line-height:1.3;max-width:760px;margin:18px 0 0}
+.v-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.go.sm{min-height:48px;padding:12px 18px;font-size:16px}
+svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round} svg.i.f{fill:currentColor;stroke:none}
+.go svg.i,.btn svg.i,.chip svg.i{width:18px;height:18px}
+.blk{margin-top:44px}
+.bh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:0 0 14px}
+.bh h2{font-size:clamp(28px,4.8vw,44px);margin:0}
+.by{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--soft);margin:0}
+.dot{display:inline-block;width:10px;height:10px;background:var(--acc);animation:pulse 1s ease-in-out infinite} @keyframes pulse{50%{transform:scale(.45)}}
+.pop{animation:rise .45s cubic-bezier(.2,.7,.3,1) both;animation-delay:var(--dl,0ms)}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.conf i{position:absolute;width:11px;height:11px;background:var(--acc);animation:fly 1.5s cubic-bezier(.15,.7,.3,1) forwards} .conf i:nth-child(3n){background:var(--paper)}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+</style>
+<style>
+.rd{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.rd li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);background:var(--card)}
+.rd p{margin:0} .rd b{display:block;font:900 13px/1.1 var(--d);text-transform:uppercase} .rd span{display:block;font-size:15px;color:var(--soft);margin-top:3px}
+.rd em{font:900 11px/1 var(--d);font-style:normal;text-transform:uppercase;padding:5px 7px;border:1px solid currentColor;white-space:nowrap}
+.rd .s1{background:var(--acc);border-color:var(--acc);color:var(--ink)} .rd .s1 span{color:var(--ink)}
+.rd .s5{border:2px solid var(--acc)} .rd .s5 svg,.rd .s5 em{color:var(--acc)}
+.rd .s0{color:var(--soft)} .rd .s0 svg,.rd .s0 em{color:var(--dim)}
+@media (min-width:900px){.rd{grid-template-columns:repeat(5,minmax(0,1fr))}.rd li{grid-template-columns:1fr;align-items:start;gap:10px;padding:16px}.rd em{justify-self:start}}
+.flip{display:flex;align-items:flex-start;gap:10px;margin:12px 0 0;font-size:17px;font-weight:600;max-width:860px} .flip svg{color:var(--acc);margin-top:1px}
+.nt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} @media (min-width:900px){.nt{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.n{background:var(--card);border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:6px}
+.lb{display:flex;align-items:center;gap:8px;margin:0;font:900 12px/1.15 var(--d);text-transform:uppercase;color:var(--soft)}
+.n .v{font:900 clamp(32px,6vw,46px)/1 var(--d);text-transform:uppercase;margin:4px 0 0;font-variant-numeric:tabular-nums} .n .v small{font:900 15px/1 var(--d);margin-left:5px}
+.n .s{font-size:14px;color:var(--soft);line-height:1.35;margin:0}
+.n.price{background:var(--acc);border-color:var(--acc);color:var(--ink)} .n.price .lb,.n.price .s{color:var(--ink)}
+.n .yseg{margin-top:4px} .n .yseg button{min-width:40px;min-height:40px}
+.mini{position:relative;height:8px;background:rgba(244,242,238,.12);margin:6px 0 2px} .mini i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc);transition:width .9s cubic-bezier(.2,.7,.3,1)} .mini b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--paper)}
+.beat{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:0;padding:14px 16px;border:2px solid var(--acc);font-size:17px;font-weight:600} .beat svg{color:var(--acc)}
+</style>
+<style>
+.tg{display:grid;gap:8px} @media (min-width:700px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}.tg .q{grid-column:1/-1}} @media (min-width:1000px){.tg{grid-template-columns:repeat(3,minmax(0,1fr))}.tg .w2{grid-column:span 2}.tg .q{grid-column:auto}}
+.tk{background:var(--paper);color:var(--ink);padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-height:116px}
+.tk .lb{color:#57534D} .tk .lb svg{color:var(--ink)}
+.tc{display:flex;flex-direction:column;gap:6px}
+.tk .h{font:900 22px/1.06 var(--d);text-transform:uppercase;margin:0}
+.tk .t{font-size:17px;line-height:1.45;margin:0}
+.tk ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:s}
+.tk li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-size:17px;line-height:1.35;counter-increment:s} .tk li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;background:var(--ink);color:var(--paper);font:900 13px/1 var(--d)}
+.tk.q{background:var(--acc)} .tk.q .lb{color:var(--ink)} .tk.q .t{font:900 clamp(22px,2.8vw,30px)/1.08 var(--d);text-transform:uppercase}
+.skl{display:block;height:12px;background:rgba(17,17,17,.12);animation:fade 1.2s ease-in-out infinite} .skl+.skl{width:65%} @keyframes fade{50%{opacity:.35}}
+.t-err{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0;font-size:15px;font-weight:600;color:var(--soft)}
+.yrs{list-style:none;padding:0;margin:0;display:grid;gap:8px} @media (min-width:900px){.yrs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.yrs li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;padding:14px 16px;border:1px solid var(--line);background:var(--card)} @media (min-width:900px){.yrs li{grid-template-columns:1fr;gap:10px}}
+.yn{margin:0;font:900 12px/1 var(--d);text-transform:uppercase;color:var(--dim)} .yn b{display:block;font-size:40px;line-height:.95;color:var(--paper);margin-top:3px}
+.yrs h4{margin:0 0 8px;font-size:16px;line-height:1.3}
+.mm{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;font-size:14px;font-weight:700;color:var(--soft)} .yrs .up .mm{background:var(--acc);color:var(--ink);padding:4px 8px}
+.mm svg.i,.tm svg.i{width:16px;height:16px}
+.tm{display:flex;align-items:center;gap:6px;margin:0 0 10px;font-size:13px;color:var(--soft)}
+.own{font-size:12px;color:var(--dim)} .own i{display:block;height:5px;background:rgba(244,242,238,.12);margin-bottom:5px;position:relative} .own i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--paper)}
+.cap{font-size:13px;color:var(--dim);margin:10px 0 0}
+.bn{list-style:none;padding:0;margin:0;display:grid;gap:8px} @media (min-width:900px){.bn{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.bn li{display:grid;grid-template-columns:22px 22px minmax(0,1fr) auto;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--line);background:var(--card)}
+.nn{font:900 20px/1 var(--d);color:var(--dim)}
+.bn h4{margin:0;font-size:16px;line-height:1.25}
+.bn small{font:900 10px/1 var(--d);text-transform:uppercase;padding:4px 6px;border:1px solid var(--line);color:var(--soft);white-space:nowrap}
+.bn li.next{background:var(--acc);border-color:var(--acc);color:var(--ink)} .bn li.next .nn{color:var(--ink)} .bn li.next small{border-color:var(--ink);color:var(--ink)}
+.bn li.done{opacity:.5}
+@media (min-width:900px){.bn li{grid-template-columns:auto 1fr;grid-template-areas:"n i" "h h" "s s";align-items:center;padding:16px}.bn .nn{grid-area:n}.bn svg.i{grid-area:i;justify-self:end}.bn h4{grid-area:h}.bn small{grid-area:s;justify-self:start}}
+.clear{display:flex;gap:12px;align-items:flex-start;margin:10px 0 0;padding:14px 16px;border:2px solid var(--acc)} .clear svg{color:var(--acc)} .clear p{margin:0;font-size:17px;line-height:1.4} .clear b{display:block;font:900 12px/1.2 var(--d);text-transform:uppercase;color:var(--acc);margin-bottom:4px}
+</style>
+<section class="res wrap" id="s-res" data-scr hidden>
+  <p class="v-route" id="v-route"></p>
+  <h1 class="v-word disp" tabindex="-1" data-focus><span class="bar"><span id="v-word"></span><span class="cur" aria-hidden="true"></span></span></h1>
+  <p class="v-brief" id="v-brief"></p>
+  <div class="v-acts"><button type="button" class="go sm" id="play" data-ic="play">Play my story</button><button type="button" class="btn" id="copy" data-ic="copy"><span>Copy</span></button></div>
+
+  <section class="blk" aria-labelledby="h-ready">
+    <div class="bh"><h2 class="disp" id="h-ready"></h2></div>
+    <ul class="rd" id="rd"></ul>
+    <p class="flip" id="flip"></p>
+  </section>
+
+  <section class="blk" aria-labelledby="h-num">
+    <div class="bh"><h2 class="disp" id="h-num">The numbers</h2></div>
+    <div class="nt">
+      <div class="n price"><p class="lb" data-ic="tag">Your idea costs</p><p class="v" id="n-price"></p><p class="s" id="n-price-s"></p><div class="yseg" role="group" aria-label="Years of pay to count"><button type="button" data-yrs="3">3</button><button type="button" data-yrs="4">4</button><button type="button" data-yrs="5">5</button></div></div>
+      <div class="n"><p class="lb" data-ic="glass">Runway</p><p class="v"><span id="n-run"></span><small id="n-run-u"></small></p><div class="mini" aria-hidden="true"><i id="r-fill"></i><b id="r-mark"></b></div><p class="s" id="n-run-s"></p></div>
+      <div class="n"><p class="lb" data-ic="rise">To raise</p><p class="v" id="n-raise"></p><p class="s" id="n-raise-s"></p></div>
+      <div class="n"><p class="lb" data-ic="pie">You keep</p><p class="v" id="n-keep"></p><p class="s" id="n-keep-s"></p></div>
+      <p class="beat" data-ic="goal"><span id="n-beat"></span></p>
+    </div>
+  </section>
+
+  <section class="blk" aria-labelledby="h-take">
+    <div class="bh"><h2 class="disp" id="h-take">My honest <span class="bar">take</span></h2><p class="by"><i class="dot" id="take-dot" hidden></i><span id="take-by"></span><button type="button" class="tool" id="take-stop" hidden>Stop</button></p></div>
+    <div class="tg" id="tg" aria-live="polite"></div>
+    <p class="t-err" id="take-err" hidden><span id="take-err-t"></span><button type="button" class="tool" id="take-retry">Try again</button></p>
+  </section>
+
+  <section class="blk" aria-labelledby="h-yrs">
+    <div class="bh"><h2 class="disp" id="h-yrs">Five years, <span class="bar">as I see it</span></h2></div>
+    <ol class="yrs" id="pl-yrs"></ol>
+    <p class="cap" id="pl-note"></p>
+  </section>
+
+  <section class="blk" aria-labelledby="h-bn">
+    <div class="bh"><h2 class="disp" id="h-bn">Bottlenecks, <span class="bar">in order</span></h2></div>
+    <ol class="bn" id="steps"></ol>
+    <div class="clear" id="clear"></div>
+  </section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:none;padding:10px 14px;min-height:44px;cursor:pointer;font-weight:600;font-size:15px;text-align:left} .chip:hover{border-color:var(--acc)} .chip:disabled{opacity:.4;cursor:default} .chip svg{color:var(--acc)}
+.chat{display:grid;gap:10px;max-width:860px}
+.cq{justify-self:end;background:var(--paper);color:var(--ink);padding:10px 14px;max-width:85%;margin:0;font-weight:600;overflow-wrap:anywhere}
+.ca{background:var(--card);border:1px solid var(--line);padding:14px 16px;max-width:94%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px}
+.ca.wait{color:var(--dim)} .ca .src{list-style:none;margin:12px 0 0;padding:0;font-size:14px;white-space:normal} .ca .src li{margin:4px 0} .ca .src a{color:var(--acc)}
+.ca .cerr{margin:10px 0 0;color:var(--soft);font-size:14px;white-space:normal}
+.ask-f{display:flex;gap:8px;margin-top:14px;max-width:860px}
+.ask-f textarea{flex:1;resize:none;border:1px solid var(--line);background:var(--card);padding:12px 14px;font-size:16px;min-height:52px;outline:none} .ask-f textarea:focus{border-color:var(--acc)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} @media (min-width:900px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.fact{border:1px solid var(--line);background:var(--card);padding:16px} .fact .v{font-size:clamp(32px,5vw,44px);margin:0} .fact b{display:block;font-size:15px;line-height:1.3;margin-top:8px;font-weight:600} .fact small{display:block;font-size:12px;color:var(--dim);margin-top:8px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+</style>
+  <section class="blk" id="ask-s" aria-labelledby="h-ask" hidden>
+    <div class="bh"><h2 class="disp" id="h-ask">Ask me <span class="bar">anything</span></h2><p class="by">Claude answers with your numbers in mind</p></div>
+    <div class="chips" id="ask-chips"></div>
+    <div class="chat" id="chat" aria-live="polite"></div>
+    <form class="ask-f" id="ask-f" autocomplete="off"><textarea id="ask-in" rows="1" maxlength="500" placeholder="Ask about your idea" aria-label="Your question"></textarea><button type="submit" class="go sm" id="ask-go">Ask</button><button type="button" class="tool" id="ask-stop" hidden>Stop</button></form>
+  </section>
+  <section class="blk" aria-labelledby="h-odds">
+    <div class="bh"><h2 class="disp" id="h-odds">The odds</h2></div>
+    <div class="facts">
+      <div class="fact"><p class="v disp">1 in 5</p><b>new businesses close in year one</b><small>Bureau of Labor Statistics</small></div>
+      <div class="fact"><p class="v disp">1 in 3</p><b>are still open ten years later</b><small>Bureau of Labor Statistics</small></div>
+      <div class="fact"><p class="v disp">70%</p><b>of venture backed shutdowns ran out of money</b><small>CB Insights</small></div>
+      <div class="fact"><p class="v disp">35%</p><b>built something nobody needed</b><small>CB Insights</small></div>
+    </div>
+  </section>
+  <div class="acts"><button type="button" class="go sm" id="play2" data-ic="play">Play my story</button><button type="button" class="btn" id="copy2" data-ic="copy"><span>Copy</span></button><button type="button" class="btn" id="over2" data-ic="again">Start over</button></div>
+</section>
+</main>
+
+<style>
+body.in-story{overflow:hidden}
+.story{position:fixed;inset:0;height:100dvh;z-index:60;display:flex;background:var(--g);color:var(--paper);cursor:pointer;-webkit-user-select:none;user-select:none}
+.story.paper{background:#ECE9E2;color:var(--ink)} .story.green{background:var(--acc);color:var(--ink)}
+.st-in{width:100%;max-width:520px;margin:0 auto;display:flex;flex-direction:column;padding:max(14px,env(safe-area-inset-top)) 22px max(18px,env(safe-area-inset-bottom));min-height:0}
+.st-bars{display:flex;gap:4px} .st-bars i{flex:1;height:3px;background:rgba(128,128,128,.45);position:relative;overflow:hidden} .st-bars i.done{background:currentColor}
+.st-bars i.now::after{content:"";position:absolute;inset:0;background:currentColor;transform-origin:left;animation:stfill 5.2s linear both}
+@keyframes stfill{from{transform:scaleX(0)}}
+.st-top{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.st-brand{font-size:14px} .st-brand small{font:500 13px var(--b);text-transform:none;letter-spacing:0;opacity:.7;margin-left:6px}
+.st-x{border:1px solid currentColor;background:none;font:900 13px/1 var(--d);text-transform:uppercase;cursor:pointer;padding:12px;color:inherit;min-height:44px}
+#st-body{flex:1;display:flex;min-height:0;overflow:auto}
+.st-slide{margin:auto 0;width:100%;padding:14px 0;animation:rise .35s both}
+.st-l{font:900 15px/1 var(--d);text-transform:uppercase;margin:0 0 14px;opacity:.7}
+.st-b{font-size:clamp(40px,11.5vw,66px);margin:0;overflow-wrap:break-word}
+.st-s{font-size:20px;line-height:1.4;margin:18px 0 0;font-weight:500}
+.st-list{list-style:none;padding:0;margin:20px 0 0} .st-list li{font:700 20px/1.25 var(--b);padding:11px 0;border-top:1px solid rgba(128,128,128,.45)}
+.st-list li span{display:block;font:900 12px/1 var(--d);text-transform:uppercase;opacity:.7;margin-bottom:6px} .st-list li.on span{opacity:1}
+.st-v{font-size:clamp(52px,15vw,92px)}
+.st-foot{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px} .st-foot>.btn{flex:1;white-space:nowrap;padding:12px 4px;font-size:14px;min-height:46px;color:inherit;border-color:currentColor} .st-foot p{flex-basis:100%;font-size:14px;margin:0 0 4px;opacity:.8}
+.st-hint{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;margin:8px 0 0} .st-hint span{opacity:.6}
+.st-share{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;flex-basis:100%;margin-bottom:4px}
+.st-share .btn{flex-direction:column;gap:5px;background:var(--ink);border-color:var(--ink);color:var(--paper);padding:10px 2px 8px;min-height:58px;font-size:11px;font-weight:700}
+.story.dark .st-share .btn{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+.st-share svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round} .st-share span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@media (max-height:700px){.st-v{font-size:clamp(44px,13vw,72px)}.st-slide{padding:8px 0}.st-s{margin-top:12px;font-size:18px}.st-list li{font-size:18px;padding:8px 0}}
+</style>
+<section class="story dark" id="story" hidden aria-label="Your answer as a story">
+  <div class="st-in">
+    <div class="st-bars" id="st-bars" aria-hidden="true"></div>
+    <div class="st-top"><span class="st-brand disp">Should I build?<small>A How to Think tool</small></span></div>
+    <div id="st-body" aria-live="polite"></div>
+    <div class="st-hint" id="st-hint"><span>Tap to go on</span><button type="button" class="st-x" id="st-close">Skip to the result</button></div>
+    <div class="st-foot" id="st-foot" hidden><p id="st-note">Screenshot this slide, then pick where to post it.</p><div class="st-share"><a class="btn" id="sh-ig" href="https://www.instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram</span></a><a class="btn" id="sh-tt" href="https://www.tiktok.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4v11a3.5 3.5 0 1 1-3.5-3.5M14 4c.5 2.5 2.5 4.5 5 5"/></svg><span>TikTok</span></a><a class="btn" id="sh-x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg><span>X</span></a><a class="btn" id="sh-th" href="https://www.threads.net/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 11.5c0-3-2-4.5-4.5-4.5S7.5 9 7.5 12s2 5 4.5 5c3.5 0 5-2 5-4.5S14.5 9 12 10.5"/></svg><span>Threads</span></a><a class="btn" id="sh-wa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.4 19z"/></svg><span>WhatsApp</span></a></div><button type="button" class="btn" id="st-copy">Copy</button><button type="button" class="btn" id="st-more">Full result</button><button type="button" class="btn" id="st-again">Start over</button></div>
+  </div>
+</section>
+
+<style>
+body[data-view=quiz] .after{display:none}
+.rule{background:var(--deep);padding:76px 0;margin-top:56px}
+.rule p{font-size:clamp(36px,8vw,78px);margin:0;max-width:980px} .rule .dim{color:var(--dim)}
+.how{padding-top:60px;padding-bottom:40px}
+.how h2{font-size:clamp(38px,8vw,64px);margin:0 0 22px}
+.how details{border-top:1px solid var(--line);padding:16px 0} .how details:last-of-type{border-bottom:1px solid var(--line)}
+.how summary{cursor:pointer;font-weight:700;font-size:19px;min-height:28px}
+.how p,.how li{color:var(--soft);max-width:800px} .how ul{padding-left:20px} .how li{margin:6px 0}
+.how p b{color:var(--paper);font-weight:600} .how a{color:var(--paper)}
+.foot{border-top:1px solid var(--line);padding-top:24px;padding-bottom:44px;display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:center}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px} .foot small{color:var(--dim);font-size:13px;flex-basis:100%}
+</style>
+<section class="rule after" aria-label="The rule"><div class="wrap"><p class="disp"><span class="dim">Every idea is brilliant.</span><br>Not every founder is <span class="bar">ready.</span></p></div></section>
+<section class="how wrap after" aria-label="How we add it up">
+  <h2 class="disp">How we add <span class="bar">it up</span></h2>
+  <details><summary>What goes into the answer?</summary>
+    <p>Your idea, the kind of company, your numbers and five answers. From them the tool works out the price of your idea, your runway, five checks, the order of your bottlenecks and what you would need to raise. The answer is one of three: <b>Build it</b>, <b>Build on the side</b> or <b>Keep compounding</b>, which means keep your pay and invest it for now.</p></details>
+  <details><summary>Where does my take come from?</summary>
+    <p>When you use this inside Claude, Claude reads your idea, your answers and everything the tool worked out, and writes your take. It runs on your own Claude account and asks you first. Your idea and answers go to Claude to write it. How to Think keeps none of it. Where Claude is not available, your take is built from your answers with the same rules as the rest of the page.</p>
+    <p>The answer itself, the numbers and the checks always come from the rules below, so the same answers always get the same answer.</p></details>
+  <details><summary>How is the price worked out?</summary>
+    <p>The pay you would give up for the years you pick, assuming the company pays you nothing. Then what that money would have grown to if you had invested it instead, at 6.7% a year after inflation, in dollars of today. That rate is the long run record: the S&amp;P 500 returned 9.94% a year from 1928 to 2024 with dividends, and inflation ran about 3% a year. Before tax. Past returns are not a promise.</p></details>
+  <details><summary>How is runway counted?</summary>
+    <p>What you have saved divided by what you spend in a month. Our bar is 12 months of costs if it is just you, 15 if a partner relies on your income and 18 with kids. Half the bar counts as halfway. The bar is ours, not a law.</p></details>
+  <details><summary>How is the answer decided?</summary>
+    <p>Five checks, each ready, halfway or not yet: runway, someone who can build the first version, the years, first checks and proof that people will pay. Ready counts 1 and halfway counts a half.</p>
+    <ul>
+      <li><b>Build it</b> needs three to five years full time, a score of 4 or more, at least half the runway and someone who can build it.</li>
+      <li><b>Keep compounding</b> if you are not sure about the years, unless someone already pays you. Also if the score is 1.5 or less.</li>
+      <li><b>Build on the side</b> for everything in between, including anyone starting part time.</li>
+    </ul>
+    <p>What would change the answer is the fewest of your missing checks that would move you up one step.</p></details>
+  <details><summary>How do you get the five years?</summary>
+    <p>It is my read, not a forecast. Software, marketplaces, consumer products and hardware get the venture path, built on the medians for US software rounds on Carta in 2025: a first round of about $1 million on a SAFE, where the typical cap was about $10 million; a seed of about $4.1 million selling about a fifth; then a Series A of about $14.4 million selling about 18%, a median 2.1 years after the seed. After a seed the median founding team owns about 56%, and after a Series A about 36%. Team sizes are the medians and averages Carta reports at seed and at Series B.</p>
+    <p>If you have built it and people already pay, you skip the first round. Services, local businesses and media start on your own money and grow from profit. Your bottlenecks fill the years in order.</p>
+    <p>The last line is the one a calculator leaves out. Investors are paid back first, and your share shrinks with every round, so the company has to be worth far more than your price before building beats investing your pay.</p></details>
+  <details><summary>Where do the bottlenecks come from?</summary>
+    <p>From the idea behind the series: a startup is one bottleneck after another, and the first one decides whether you ever meet the rest. Each kind of company gets its usual order, from our reading of how these companies get built. Your answers mark what you have already cleared. The first one you have not cleared is where to start.</p></details>
+  <details><summary>Where do the numbers come from?</summary>
+    <ul>
+      <li>Stock returns: <a href="https://pages.stern.nyu.edu/~adamodar/New_Home_Page/datafile/histretSP.html" target="_blank" rel="noopener">Aswath Damodaran, NYU Stern</a>, historical returns 1928 to 2024. Inflation over the same years as summed up by <a href="https://awealthofcommonsense.com/2025/01/historical-returns-for-stocks-bonds-cash-real-estate-and-gold/" target="_blank" rel="noopener">A Wealth of Common Sense</a>.</li>
+      <li>Business survival: <a href="https://www.bls.gov/opub/ted/2024/34-7-percent-of-business-establishments-born-in-2013-were-still-operating-in-2023.htm" target="_blank" rel="noopener">Bureau of Labor Statistics</a>, Business Employment Dynamics.</li>
+      <li>Why startups fail: <a href="https://www.cbinsights.com/research/startup-failure-reasons-top/" target="_blank" rel="noopener">CB Insights</a>, 431 venture backed shutdowns since 2023, and its 111 founder post mortems since 2018 as reported by <a href="https://www.smartcompany.com.au/startupsmart/analysis/startups-fail-founders-capital/" target="_blank" rel="noopener">SmartCompany</a>.</li>
+      <li>Time to a Series A: Carta, State of Seed 2025, as reported by <a href="https://www.saastr.com/the-state-of-seed-today-10-key-learnings-from-cartas-latest-data" target="_blank" rel="noopener">SaaStr</a>.</li>
+      <li>Founder ownership: <a href="https://carta.com/data/founder-ownership-2026/" target="_blank" rel="noopener">Carta</a>, Founder Ownership Report 2026.</li>
+      <li>Round sizes and dilution: Carta, <a href="https://carta.com/data/linkedin-q1-2025-round-data-cheatsheet/" target="_blank" rel="noopener">2025 round data</a> and <a href="https://carta.com/data/linkedin-safe-benchmarks-2025-valuation-caps/" target="_blank" rel="noopener">SAFE benchmarks for 2025</a>. Team sizes: Carta, <a href="https://carta.com/data/startup-compensation-h2-2025/" target="_blank" rel="noopener">State of Startup Compensation</a>, and the average seed team as reported by SaaStr.</li>
+      <li>Vesting: <a href="https://docs.stripe.com/atlas/equity-terms" target="_blank" rel="noopener">Stripe Atlas</a>, equity terms.</li>
+      <li>Friends and family: a 2014 Kauffman Foundation survey, as cited by <a href="https://www.svb.com/blogs/lewis-hower/raising-startup-funds-friends-and-family" target="_blank" rel="noopener">Silicon Valley Bank</a>.</li>
+      <li>Airbnb’s first engineer: <a href="https://www.ycombinator.com/companies/airbnb" target="_blank" rel="noopener">Y Combinator</a>. AI and code: <a href="https://techcrunch.com/2025/03/06/a-quarter-of-startups-in-ycs-current-cohort-have-codebases-that-are-almost-entirely-ai-generated" target="_blank" rel="noopener">TechCrunch</a> on the Winter 2025 batch, and <a href="https://www.techspot.com/community/topics/y-combinator-ceo-says-vibe-coding-is-rewriting-the-rules-of-startup-success.291232/" target="_blank" rel="noopener">Garry Tan</a> on who still has to debug it.</li>
+    </ul></details>
+  <details><summary>What is left out?</summary>
+    <p>Taxes, what your shares could be worth if it works, and luck. Nobody can tell you whether your idea will work. This shows what it costs and whether you are ready to pay for it.</p>
+    <p>Treat this as a place to start. It is not financial, tax or legal advice.</p></details>
+</section>
+<footer class="foot wrap">
+  <span class="logo disp">How to think<span class="bar">About startups</span></span>
+  <nav aria-label="More"><a class="btn" href="https://thehowtothink.com/move/" target="_blank" rel="noopener">Should I Move</a><a class="btn" href="https://www.instagram.com/thehowtothink/" target="_blank" rel="noopener">@thehowtothink</a></nav>
+  <small>Should I Build is a free How to Think tool. My opinion, built on public data and published research. Not financial, tax or legal advice.</small>
+</footer>
+
+<script>
+/* engine: pure, no page needed */
+{
+const R = 0.067;                                   // S&P 500, 9.94% a year 1928 to 2024, less inflation of about 3%
+const TARGET = { me: 12, partner: 15, kids: 18 };   // months of costs we want saved before quitting
+const WORD = ['Keep compounding', 'Build on the side', 'Build it'];
+const TYPES = [
+  { id: 'soft', noun: 'software company', cap: 'Low', capT: 'Mostly your time. A laptop and AI tools go a long way.', ppl: 'Someone who can build it, if that is not you.', steps: [
+    { k: 'build', t: 'The product', d: 'A first version people can actually use.', h: 'Build it yourself with AI tools, or bring in a technical cofounder. AI writes the code. Someone still has to fix it.' },
+    { k: 'customers', t: 'First customers', d: 'Ten people who pay, or who use it every week.', h: 'Sell it by hand, one person at a time, before you scale anything.' },
+    { k: 'reach', t: 'Distribution', d: 'A way to reach the next thousand that repeats.', h: 'Find the one channel that works and go deep before you add a second.' },
+    { k: 'money', t: 'Capital', d: 'Enough runway to get from proof to growth.', h: 'Raise from people who know you first, then make them money.' },
+    { k: 'people', t: 'The team', d: 'People who own the work, so it stops running through you.', h: 'Hire for the next bottleneck, not the last one.' }] },
+  { id: 'market', noun: 'marketplace', cap: 'Low to start', capT: 'Cheap to launch. Every new city or niche costs money before it pays.', ppl: 'Someone who can build it, and someone who can sign up sellers.', steps: [
+    { k: 'build', t: 'The product', d: 'A site or app that can take a booking or a payment.', h: 'Airbnb began as two designers who brought in an engineer. Do the same, or learn to build it.' },
+    { k: 'supply', t: 'Supply', d: 'Enough sellers that a buyer finds something worth buying.', h: 'Sign up the first sellers by hand. It will not scale, and it does not need to yet.' },
+    { k: 'customers', t: 'Demand in one place', d: 'Buyers and sellers meeting in one city or one niche.', h: 'Win the smallest market you can name, then copy it to the next.' },
+    { k: 'trust', t: 'Trust', d: 'Strangers willing to deal with strangers.', h: 'Reviews, protected payments and fast answers when something goes wrong.' },
+    { k: 'money', t: 'Capital to expand', d: 'Every new market costs money before it pays.', h: 'Raise once one market works on its own.' }] },
+  { id: 'goods', noun: 'consumer product company', cap: 'Medium', capT: 'You pay for stock long before customers pay you.', ppl: 'A maker you trust, and someone who can sell.', steps: [
+    { k: 'build', t: 'The product and a maker', d: 'A formula, a design and a manufacturer that takes small orders.', h: 'Prototype small. Find a maker with low minimums before you design for scale.' },
+    { k: 'reach', t: 'Distribution', d: 'Shelf space, or a way to sell online that works.', h: 'Know how it will reach people before you make it.' },
+    { k: 'money', t: 'Cash for inventory', d: 'Stock you pay for months before it sells.', h: 'Presell, keep batches small and push for payment terms.' },
+    { k: 'customers', t: 'Repeat buyers', d: 'People who buy it a second time.', h: 'Watch reorders, not first orders.' },
+    { k: 'scale', t: 'Margin at scale', d: 'Costs that fall as volume grows.', h: 'Price for the margin you will need at scale, not the one you have now.' }] },
+  { id: 'hard', noun: 'hardware company', cap: 'High', capT: 'Years of building and testing before the first sale.', ppl: 'Engineers or scientists on the founding team.', steps: [
+    { k: 'build', t: 'The prototype', d: 'A device that works, or proof that the science does.', h: 'This one needs deep technical skill on the founding team. It is rarely hired in.' },
+    { k: 'make', t: 'Manufacturing', d: 'Turning one prototype into thousands.', h: 'Design for manufacturing early, and talk to factories before the design is done.' },
+    { k: 'money', t: 'Capital', d: 'Long build cycles before the first sale.', h: 'Raise more, earlier. Look at grants and strategic partners.' },
+    { k: 'rules', t: 'Certification', d: 'Safety and approvals before you can sell.', h: 'Find out which apply in month one, not month twenty.' },
+    { k: 'customers', t: 'First customers', d: 'Buyers willing to take a risk on version one.', h: 'Sign pilots before you build at scale.' }] },
+  { id: 'service', noun: 'service business', cap: 'Low', capT: 'Mostly your skill and your time.', ppl: 'Your own skill first, then one person you trust to do it your way.', steps: [
+    { k: 'customers', t: 'First client', d: 'Someone paying you to do the work.', h: 'Start with people who already trust your work.' },
+    { k: 'build', t: 'Delivery', d: 'Work good enough that clients come back and send others.', h: 'Do the first jobs yourself and write down how you do them.' },
+    { k: 'time', t: 'Your hours', d: 'You are the capacity, so growth stops at your calendar.', h: 'Raise your prices before you hire.' },
+    { k: 'people', t: 'People', d: 'Others who deliver to your standard.', h: 'Hire one person at a time and train them on real jobs.' },
+    { k: 'reach', t: 'Pipeline', d: 'Work that keeps coming without you chasing it.', h: 'Referrals, case studies and one channel that brings leads.' }] },
+  { id: 'local', noun: 'local business', cap: 'High', capT: 'Fit out, equipment, deposits and rent before the first sale.', ppl: 'Staff you can trust on day one.', steps: [
+    { k: 'money', t: 'Startup capital', d: 'Fit out, equipment, deposits and months of rent.', h: 'Price all of it before you sign anything.' },
+    { k: 'place', t: 'The location', d: 'The right foot traffic, and a lease you can survive.', h: 'Count the people walking past at the hours you would be open.' },
+    { k: 'rules', t: 'Permits', d: 'Permits and licenses that can take months.', h: 'Start them before you start the build.' },
+    { k: 'build', t: 'Opening', d: 'Serving people to a standard from day one.', h: 'Run a soft opening for friends before the public.' },
+    { k: 'customers', t: 'Regulars', d: 'People who come back every week.', h: 'Learn their names. A regular is worth more than a review.' }] },
+  { id: 'creator', noun: 'media business', cap: 'Low', capT: 'A camera, an idea and years of showing up.', ppl: 'An editor, once you post every week.', steps: [
+    { k: 'build', t: 'The work', d: 'A show, channel or newsletter people recognize.', h: 'Pick one format and make it every week.' },
+    { k: 'reach', t: 'Audience', d: 'People who come back for you, not for one post.', h: 'Study what your best posts have in common and make more of that.' },
+    { k: 'customers', t: 'First income', d: 'Brand deals, products or subscriptions.', h: 'Sell something small to your most loyal people first.' },
+    { k: 'people', t: 'Production help', d: 'Not doing every job yourself.', h: 'Hand off editing first.' },
+    { k: 'own', t: 'Ownership', d: 'An email list or community you control.', h: 'Platforms change the rules. Own the relationship.' }] }
+];
+const CARD = { soft: ['Software, app or AI', 'Build it once, sell it many times.'], market: ['Marketplace', 'Buyers and sellers, meeting through you.'], goods: ['Physical product', 'Something people eat, wear or hold.'], hard: ['Hardware or deep tech', 'Devices, robots, science.'], service: ['Service or agency', 'You sell your skill and your time.'], local: ['Local business', 'A café, a gym, a shop, a clinic.'], creator: ['Creator or media', 'A show, a channel, a newsletter.'] };
+const SHORT = { soft: 'Software', market: 'A marketplace', goods: 'A physical product', hard: 'Hardware', service: 'A service business', local: 'A local business', creator: 'Media' };
+const GUESSED = { soft: 'software', market: 'a marketplace', goods: 'a physical product', hard: 'hardware or deep tech', service: 'a service business', local: 'a local business', creator: 'media' };
+const GUESS = [
+  ['market', /\b(marketplace|airbnb|uber|etsy|fiverr|peer to peer|rent(s|ing)? out|connect(s|ing)?\b.*\b(with|to)\b)/i],
+  ['local', /\b(caf[eé]|coffee shop|restaurant|bakery|gym|salon|barber\w*|clinic|shop|store|boutique|food truck|daycare|spa|laundromat|pizzeria)\b/i],
+  ['creator', /\b(podcast|youtube|channel|newsletter|substack|blog|show|tiktok|instagram|creator|influencer|magazine)\b/i],
+  ['service', /\b(agency|consult\w*|services?|freelanc\w*|coaching|cleaning|staffing|recruit\w*|firm)\b/i],
+  ['hard', /\b(hardware|device|robot\w*|drones?|chips?|sensors?|battery|batteries|wearables?|satellites?|reactors?|biotech|3d print\w*)\b/i],
+  ['goods', /\b(brand|protein bar|energy bar|drinks?|beverages?|snacks?|clothing|apparel|shoes?|skincare|cosmetics?|candles?|supplements?|toys?|furniture|sauce)\b/i],
+  ['soft', /\b(app|apps|software|saas|ai|platform|tool|api|website|plugin|extension|bot|agents?|crm|dashboard|automation)\b/i]
+];
+const guess = idea => { const s = String(idea || ''); for (const [id, re] of GUESS) if (re.test(s)) return id; return null; };
+const type = id => TYPES.find(t => t.id === id) || TYPES[0];
+const usd = n => '$' + Math.round(Math.max(0, n)).toLocaleString('en-US');
+const k1 = n => usd(Math.round(n / 1000) * 1000);
+const cash = n => { n = Math.max(0, n); return n >= 999500 ? '$' + (Math.round(n / 100000) / 10).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1000 ? '$' + Math.round(n / 1000) + 'K' : '$' + Math.round(n); };
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const up = s => s ? s[0].toUpperCase() + s.slice(1) : s;
+const months = m => m === Infinity || m >= 120 ? 'over 10 years' : m < 1 ? 'under a month' : Math.floor(m) === 1 ? '1 month' : Math.floor(m) + ' months';
+
+function runway(a) {
+  const m = a.spend > 0 ? a.saved / a.spend : Infinity, t = TARGET[a.deps] || 12;
+  return { m, t, need: t * a.spend, short: Math.max(0, t * a.spend - a.saved), s: m >= t ? 1 : m >= t / 2 ? 0.5 : 0 };
+}
+function price(a) {
+  const n = 12 * a.yrs, g = Math.max(0, a.pay - (a.fpay || 0)) / 12, i = Math.pow(1 + R, 1 / 12) - 1;
+  const total = g * (Math.pow(1 + i, n) - 1) / i;
+  return { given: g * n, growth: total - g * n, total };
+}
+function checks(a) {
+  const rw = runway(a);
+  return {
+    runway: rw.s,
+    build: a.build === 'yes' || a.build === 'co' ? 1 : 0,
+    years: a.years === 'yes' ? 1 : a.years === 'part' ? 0.5 : 0,
+    checks: a.checks === 'ff' || a.checks === 'inv' ? 1 : a.checks === 'me' ? (rw.s === 1 ? 1 : 0.5) : 0,
+    proof: a.proof === 'yes' ? 1 : a.proof === 'said' ? 0.5 : 0
+  };
+}
+const score = c => c.runway + c.build + c.years + c.checks + c.proof;
+const ready = c => ['runway', 'build', 'years', 'checks', 'proof'].filter(k => c[k] === 1).length;
+function verdict(a) {   // 0 keep compounding, 1 start on the side, 2 start
+  const c = checks(a), s = score(c);
+  if (a.years === 'unsure') return c.proof === 1 ? 1 : 0;
+  if (a.years === 'yes' && s >= 4 && c.runway >= 0.5 && c.build === 1) return 2;
+  if (s <= 1.5) return 0;
+  return 1;
+}
+const LABEL = { runway: 'Runway', build: 'Someone who can build it', years: 'The years', checks: 'First checks', proof: 'Proof people will pay' };
+const MISS = { runway: 'the runway', build: 'someone who can build it', years: 'the years', checks: 'your first checks', proof: 'proof that people will pay' };
+function lines(a) {
+  const rw = runway(a), c = checks(a), who = a.deps === 'kids' ? ' with kids' : a.deps === 'partner' ? ' with a partner who relies on you' : '';
+  return [
+    { id: 'runway', s: c.runway, d: 'Your savings cover ' + months(rw.m) + ' of costs. Our bar is ' + rw.t + ' months' + who + '.' + (rw.s === 0.5 ? ' You are halfway.' : '') },
+    { id: 'build', s: c.build, d: a.build === 'yes' ? 'You can make the first version yourself.' : a.build === 'co' ? 'Your cofounder can make the first version.' : 'Nobody on the team can make the first version yet. That is bottleneck one, and you never reach the rest without it.' },
+    { id: 'years', s: c.years, d: a.years === 'yes' ? 'You can give it three to five years, full time.' : a.years === 'part' ? 'You would start part time. Fine for proving it, not for building it.' : 'You are not sure about the years. The years are the price.' },
+    { id: 'checks', s: c.checks, d: a.checks === 'inv' ? 'Investors you know would back you. Make them money and they come back.' : a.checks === 'ff' ? 'Friends and family would back you. Be all in before you take it.' : a.checks === 'me' ? (c.checks === 1 ? 'You can fund it yourself for now.' : 'You would fund it yourself, and your savings are thin.') : 'Nobody has offered to back you yet.' },
+    { id: 'proof', s: c.proof, d: a.proof === 'yes' ? 'Someone has already paid. That is the strongest signal there is.' : a.proof === 'said' ? 'People said they would pay. Saying is not paying.' : 'Nobody has paid yet. Building something nobody needs is one of the most common ways startups die.' }
+  ].map(x => Object.assign(x, { t: LABEL[x.id], tag: x.s === 1 ? 'Ready' : x.s === 0.5 ? 'Halfway' : 'Not yet' }));
+}
+function why(a) {
+  const v = verdict(a), L = lines(a), miss = L.filter(x => x.s < 1).map(x => x.id);
+  if (v === 2) return 'You can make it, you can give it the years, and the numbers hold. Go, and be all in.' + (miss.length ? ' Still to firm up: ' + list(miss.map(k => MISS[k])) + '.' : '');
+  if (v === 1) { const m2 = miss.filter(k => !(k === 'years' && a.years === 'part')); return 'Keep your pay and build it on the side.' + (m2.length ? ' Go full time once you have ' + list(m2.map(k => MISS[k])) + '.' : ' Go full time when you are ready to.'); }
+  if (a.years === 'unsure') return 'You are not sure about the years, and the years are the price. Keep your pay, invest it, and come back when you are sure.';
+  return 'You are missing ' + list(miss.map(k => MISS[k])) + '. Keep your pay, invest it, and come back when you have them.';
+}
+function flip(a) {
+  const now = verdict(a); if (now === 2) return null;
+  const rw = runway(a), fx = [];
+  if (a.proof !== 'yes') fx.push({ say: a.proof === 'said' ? 'turn one promise to pay into a payment' : 'get one person to pay you for it', sh: a.proof === 'said' ? 'turn a promise into a payment' : 'get one paying customer', set: x => { x.proof = 'yes'; } });
+  if (a.build === 'not') fx.push({ say: 'find a cofounder who can build it, or learn to build it yourself', sh: 'find someone who can build it', set: x => { x.build = 'co'; } });
+  if (rw.s < 1) fx.push({ say: 'save ' + usd(rw.short) + ' more, enough for ' + rw.t + ' months of costs', sh: 'save ' + cash(rw.short) + ' more', set: x => { x.saved = Math.max(x.saved, rw.t * x.spend); } });
+  if (a.checks === 'none') fx.push({ say: 'line up your first checks', sh: 'line up a first check', set: x => { x.checks = 'ff'; } });
+  if (a.years !== 'yes') fx.push({ say: a.years === 'part' ? 'commit to it full time' : 'decide you can give it three to five years', sh: a.years === 'part' ? 'go full time' : 'commit to the years', set: x => { x.years = 'yes'; } });
+  const n = fx.length, bits = m => { let c = 0; for (; m; m &= m - 1) c++; return c; };
+  for (let size = 1; size <= n; size++) for (let m = 1; m < (1 << n); m++) {
+    if (bits(m) !== size) continue;
+    const b = Object.assign({}, a); fx.forEach((f, j) => { if (m & (1 << j)) f.set(b); });
+    if (verdict(b) > now) { const on = fx.filter((f, j) => m & (1 << j)); return { to: verdict(b), fixes: on.map(f => f.say), short: on.map(f => f.sh) }; }
+  }
+  return { to: now + 1, fixes: fx.map(f => f.say), short: fx.map(f => f.sh) };
+}
+function flipText(a) {
+  const f = flip(a); if (!f) return 'Nothing on our list. The rest is the work.';
+  return 'To get to ' + WORD[f.to] + ': ' + f.fixes.map(up).join('. ') + '.';
+}
+function flipShort(a) { const f = flip(a); return f ? 'To get to ' + WORD[f.to] + ': ' + list(f.short) + '.' : ''; }
+function brief(a) {
+  const v = verdict(a);
+  if (v === 2) return 'You’re ready. Go, and be all in.';
+  if (v === 1) return a.years === 'part' ? 'Prove it part time. Quit when it pays.' : 'Keep your pay. Prove it on the side first.';
+  return a.years === 'unsure' ? 'Not sure about the years? Then not yet.' : 'Keep your pay and invest it, for now.';
+}
+const HOW = {   // how to clear each bottleneck, short
+  soft: { build: 'Build it with AI tools, or bring in a technical cofounder.', customers: 'Sell it by hand, one person at a time.', reach: 'Find one channel that works. Go deep.', money: 'Raise from people who know you. Make them money.', people: 'Hire for the next bottleneck, not the last.' },
+  market: { build: 'Learn to build it, or bring in an engineer.', supply: 'Sign up the first sellers by hand.', customers: 'Win the smallest market you can name.', trust: 'Reviews, protected payments and fast answers.', money: 'Raise once one market works on its own.' },
+  goods: { build: 'Prototype small. Find a maker with low minimums.', reach: 'Know how it reaches people before you make it.', money: 'Presell, keep batches small, push for terms.', customers: 'Watch reorders, not first orders.', scale: 'Price for the margin you need at scale.' },
+  hard: { build: 'Put deep technical skill on the founding team.', make: 'Talk to factories before the design is done.', money: 'Raise more, earlier. Look at grants.', rules: 'Find out which apply in month one.', customers: 'Sign pilots before you build at scale.' },
+  service: { customers: 'Start with people who already trust your work.', build: 'Do the first jobs yourself. Write down how.', time: 'Raise your prices before you hire.', people: 'Hire one person at a time. Train on real jobs.', reach: 'Referrals, case studies and one lead channel.' },
+  local: { money: 'Price all of it before you sign anything.', place: 'Count the people walking past at your hours.', rules: 'Start the permits before the build.', build: 'Soft open for friends before the public.', customers: 'Learn their names. Regulars beat reviews.' },
+  creator: { build: 'Pick one format. Make it every week.', reach: 'Make more of what your best posts share.', customers: 'Sell something small to your most loyal.', people: 'Hand off editing first.', own: 'Own the email list, not just the followers.' }
+};
+function steps(a) {
+  const rw = runway(a), ty = type(a.type);
+  const out = ty.steps.map(st => {
+    let s = 'open', note = '';
+    if (st.k === 'build' && (a.build === 'yes' || a.build === 'co')) { s = a.proof === 'yes' ? 'done' : 'covered'; note = a.proof === 'yes' ? 'Built, and someone has paid for it' : a.build === 'yes' ? 'You can make it' : 'Your cofounder can make it'; }
+    else if (st.k === 'customers' && a.proof === 'yes') { s = 'done'; note = 'Someone has paid'; }
+    else if (st.k === 'customers' && a.proof === 'said') { s = 'start'; note = 'People said they would pay'; }
+    else if (st.k === 'money' && (a.checks === 'ff' || a.checks === 'inv')) { s = 'start'; note = 'First checks lined up'; }
+    else if (st.k === 'money' && a.checks === 'me' && rw.s === 1) { s = 'start'; note = 'Your savings carry it for now'; }
+    return Object.assign({}, st, { s, note, hs: (HOW[ty.id] || {})[st.k] || st.h });
+  });
+  const next = out.findIndex(x => x.s !== 'done');
+  if (next >= 0) out[next].next = true;
+  return { list: out, next };
+}
+
+/* the five years, as I see it: my read, built on 2025 medians */
+const mil = n => '$' + (Math.round(n / 100000) / 10).toFixed(1).replace(/\.0$/, '') + ' million';
+const money = n => n >= 1000000 ? mil(n) : k1(n);
+const PATH = { soft: 'venture', market: 'venture', goods: 'venture', hard: 'venture', service: 'boot', local: 'boot', creator: 'boot' };
+const PACE = { soft: [2, 1, 1, 1, 0], market: [2, 1, 1, 1, 0], goods: [1, 1, 2, 1, 0], hard: [1, 1, 2, 1, 0], service: [2, 1, 1, 1, 0], local: [3, 1, 1, 0, 0], creator: [1, 1, 1, 1, 1] };
+const LATER = { local: ['Make it run without you', 'A second location, or not'], service: ['Package it so it is not hours for dollars', 'Make it run without you'], creator: ['A second format', 'Make it run without you'] };
+const RAISE = { first: 1000000, seed: 4100000, a: 14400000 };   // Carta medians for US software rounds, 2025
+const OWN = { first: 0.9, seed: 0.56, a: 0.36 };                  // a $1M SAFE at a $10M cap; founding team after seed and after a Series A
+const NOTE = {
+  soft: 'These are 2025 medians for US software rounds on Carta, and AI companies have been raising more.',
+  market: 'These are 2025 medians for US software rounds on Carta. A marketplace raises like software, then spends it market by market.',
+  goods: 'I would expect a consumer brand to raise less than these software medians and to pay for stock from sales and credit. Plan the inventory cash on top.',
+  hard: 'I would plan for more than these software medians, and more time between rounds. Look at grants early.'
+};
+function plan(a) {
+  const ty = type(a.type), st = steps(a).list, rw = runway(a), pr = price(a), co = a.build === 'co';
+  const queue = st.filter(x => x.s !== 'done').map(x => x.t.toLowerCase()), pace = PACE[ty.id];
+  const later = (LATER[ty.id] || ['Scale what works', 'Build the company around it', 'The next market']).slice();
+  const focus = pace.map((n, i) => { const take = queue.splice(0, Math.max(n, i === 0 ? 1 : 0)); return take.length ? up(list(take)) : later.length > 1 ? later.shift() : later[0]; });
+  if (a.build === 'not') focus[0] = 'A builder, then ' + focus[0].toLowerCase();
+  const you = co ? 'You and your cofounder' : 'You', you2 = co ? 'You two' : 'You';
+  if (PATH[ty.id] === 'boot') {
+    const m = ['Live on your savings: ' + rw.t + ' months of costs, ' + usd(rw.need) + '.' + (ty.id === 'local' ? ' The fit out comes on top, so price it before you sign anything.' : ''),
+      'Let profit pay for growth. Raise your prices before you hire.', 'Hire from profit, one person at a time.', 'Keep a year of costs in the bank.', 'Stay lean and keep all of it, or raise to grow faster.'];
+    const mm = [ty.id === 'local' ? 'Savings, plus the fit out' : 'Live on savings', 'Profit pays for growth', 'Hire from profit', 'A year in the bank', 'Stay lean, or raise'];
+    const team = [you, 'Still small', 'Your first hire', 'A small team', 'Your call'], tm = [you2, 'Still small', 'First hire', 'Small team', 'Your call'];
+    return { path: 'boot', raised: 0, big: 'Nothing', end: 1,
+      yrs: focus.map((f, i) => ({ y: i + 1, f, team: team[i], tm: tm[i], m: m[i], mm: mm[i], own: 1, raise: 0 })),
+      lead: 'I do not think you need investors for a ' + ty.noun + '. You are the first investor' + (pr.total < 1 ? ', and your check is your time.' : ': the ' + k1(pr.total) + ' price of your idea is your check.'),
+      be: pr.total < 1 ? 'You keep all of it, and you give up no pay, so on money alone it only has to pay you something. The real price is your time.' : 'You keep all of it. For it to beat your job, it has to pay you more than ' + usd(a.pay) + ' a year and earn back the ' + k1(pr.total) + ' it cost you.',
+      beat: pr.total < 1 ? 'No pay to give up. The price is your time.' : 'To beat your job, it has to pay you over ' + cash(a.pay) + ' a year.',
+      note: ty.id === 'local' ? 'Most of the money in a local business goes in before the doors open. Price the fit out, the deposits and the first months of rent before you sign.' : '' };
+  }
+  const early = (a.build === 'yes' || co) && a.proof === 'yes';   // product built and people paying: skip the first round
+  const src = { ff: 'from friends, family and angels', inv: 'from investors you know', me: 'once your own savings have carried it to proof', none: 'from people you have not met yet. Finding them is part of year one' }[a.checks] || 'from people who know you';
+  const FIRST = 'Raise a first round of about $1 million on a SAFE, ' + src + '. At the typical $10 million cap, that sells about 10%.';
+  const SEED = 'Raise a seed round of about $4.1 million, selling about a fifth of the company.';
+  const GAP = 'No new money. Seed to Series A took a median 2.1 years in 2025, so make the seed last.';
+  const A = 'Raise a Series A of about $14.4 million, selling about 18%.';
+  const B = 'Grow into it. If a Series B comes, the 2025 median was about $25 million for 12%.';
+  const rows = early
+    ? [[SEED, RAISE.seed, OWN.seed, you + ', then about 4 people, the median at seed', 'Raise a $4.1M seed', you2 + ', then 4'], [GAP, 0, OWN.seed, 'About 6, the average seed team in 2025', 'No new money', 'About 6'], [A, RAISE.a, OWN.a, 'Hiring with the Series A', 'Raise a $14.4M Series A', 'Hiring'], ['Make the Series A last. Hire for the next bottleneck, not the last one.', 0, OWN.a, 'A real team', 'Make it last', 'A real team'], [B, 0, OWN.a, 'Toward 45, the average at Series B in 2025', 'Grow into it', 'Toward 45']]
+    : [[FIRST, RAISE.first, OWN.first, you, 'Raise $1M on a SAFE', you2], [SEED, RAISE.seed, OWN.seed, 'About 4 people, the median at seed', 'Raise a $4.1M seed', 'About 4'], [GAP, 0, OWN.seed, 'About 6, the average seed team in 2025', 'No new money', 'About 6'], [A, RAISE.a, OWN.a, 'Hiring with the Series A', 'Raise a $14.4M Series A', 'Hiring'], [B, 0, OWN.a, 'Toward 45, the average at Series B in 2025', 'Grow into it', 'Toward 45']];
+  const raised = rows.reduce((s, r) => s + r[1], 0), share = OWN.a / (co ? 2 : 1), needV = pr.total / share, sell = Math.max(needV, raised);
+  return { path: 'venture', raised, big: mil(raised), end: share,
+    yrs: focus.map((f, i) => ({ y: i + 1, f, m: rows[i][0], raise: rows[i][1], own: rows[i][2], team: rows[i][3], mm: rows[i][4], tm: rows[i][5] })),
+    lead: (pr.total < 1 ? 'You give up no pay, so your first check is your time.' : 'You are the first investor: your check is ' + k1(pr.total) + ' of pay.') + ' On the usual path, I think you will need about ' + mil(raised) + ' more from others over five years.' + (early ? ' You have a product and people paying, so you can skip the first round and go straight to a seed.' : ''),
+    be: 'After a Series A, the median founding team owns about 36%' + (co ? ', so about 18% is yours' : '') + '. ' + (pr.total < 1 ? 'You give up no pay, so your share only has to be worth something. But investors get their ' + mil(raised) + ' back first, so it has to sell for more than that before your share is worth anything.' : 'For your share to be worth the price of your idea, the company has to be worth ' + money(needV) + '. But investors get their ' + mil(raised) + ' back first, so it has to sell for well over ' + money(sell) + ' before building beats investing your pay.'),
+    beat: pr.total < 1 ? 'Investors get their ' + cash(raised) + ' back first. Only then is your share worth anything.' : 'To beat investing your pay, it has to sell for over ' + cash(sell) + '.',
+    note: NOTE[ty.id] || '' };
+}
+window.SIS = { R, TARGET, WORD, TYPES, CARD, SHORT, GUESSED, HOW, guess, type, usd, k1, cash, mil, money, list, up, months, runway, price, checks, score, ready, verdict, lines, why, flip, flipText, flipShort, brief, steps, plan };
+}
+</script>
+
+<script>
+/* the page */
+{
+const E = window.SIS, $ = id => document.getElementById(id), usd = E.usd, k1 = E.k1;
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const SITE = 'thehowtothink.com/build';
+const STEPS = ['idea', 'type', 'money', 'deps', 'build', 'proof', 'checks', 'years'];
+const NUMS = { pay: [0, 5000000], saved: [0, 100000000], spend: [0, 1000000] };
+const state = { step: 'idea', idea: '', type: null, pay: 100000, saved: 30000, spend: 4000, yrs: 4, deps: null, build: null, proof: null, checks: null, years: null, chat: [] };
+const answers = () => ({ pay: state.pay, saved: state.saved, spend: state.spend, type: state.type || 'soft', build: state.build, years: state.years, deps: state.deps, checks: state.checks, proof: state.proof, yrs: state.yrs, fpay: 0 });
+const parse = v => { const n = parseInt(String(v).replace(/[^0-9]/g, ''), 10); return isNaN(n) ? 0 : n; };
+const short = (s, n) => { s = String(s).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
+const save = () => { try { self.claude?.hot?.snapshot?.(() => state); } catch (e) { /* nothing to keep */ } };
+
+/* the questions, and what I say back */
+const QS = {
+  deps: { h: 'Who relies on your income?', s: 'This sets how long your savings need to last.', o: [['me', 'Just me'], ['partner', 'Me and a partner'], ['kids', 'My kids too']] },
+  build: { h: 'Can you build the first version yourself?', s: 'The first bottleneck is almost always technical.', o: [['yes', 'Yes, I can build it'], ['co', 'A cofounder can'], ['not', 'Not yet']] },
+  proof: { h: 'Has anyone paid you for it yet?', s: 'Money, not compliments.', o: [['yes', 'Yes, someone has paid'], ['said', 'People said they would'], ['not', 'Not yet']] },
+  checks: { h: 'Who writes the first check?', s: 'First money usually comes from people who know you.', o: [['me', 'Me, from my savings'], ['ff', 'Friends and family'], ['inv', 'An investor I know'], ['none', 'Nobody yet']] },
+  years: { h: 'Can you give it three to five years, full time?', s: 'The last question is the one that matters most.', o: [['yes', 'Yes. All in.'], ['part', 'Part time first'], ['unsure', 'I’m not sure']] }
+};
+const QUIP = {
+  deps: (v, a) => { const r = E.runway(Object.assign({}, a, { deps: v })); return { me: 'Just you. ', partner: 'Then this is their decision too. ', kids: 'Then you need the longest runway of anyone. ' }[v] + 'The bar is ' + r.t + ' months of costs. You have ' + E.months(r.m) + '.'; },
+  build: v => ({ yes: 'Good. The first bottleneck is technical, and you can clear it.', co: 'Then they’re the most important person in this company.', not: 'Then that’s bottleneck one. AI makes it smaller. It doesn’t make it go away.' })[v],
+  proof: v => ({ yes: 'That’s the strongest signal there is.', said: 'Saying isn’t paying. But it’s a start.', not: 'Then that’s what the next 30 days are for.' })[v],
+  checks: v => ({ me: 'Then you’re the first investor. Spend it like one.', ff: 'Be all in before you take it. You’ll sit across from them at dinner for the rest of your life.', inv: 'Make them money, and they’ll come back with a bigger check.', none: 'Fundraising is relationships that compound. Start the first one this week.' })[v],
+  years: v => ({ yes: 'That’s the price. Most people never pay it.', part: 'Fine for proving it. Not for building it.', unsure: 'Honest. That might be the most important answer here.' })[v]
+};
+const EX = ['Airbnb, but for boats', 'An AI that answers my customers’ emails', 'A protein bar for kids', 'Software for dentists', 'A coffee shop with a room to work in', 'A newsletter on the business of football', 'A cleaning service for vacation rentals'];
+const MET = { runway: 'Runway', build: 'Builder', years: 'The years', checks: 'First check', proof: 'Proof' };
+
+let typing = 0, advT = 0, quipT = 0, thinkT = [];
+function typeWord(el, word) {
+  clearInterval(typing);
+  if (calm() || el.dataset.w === word) { el.textContent = word; el.dataset.w = word; return; }
+  el.dataset.w = word; el.textContent = ''; let i = 0;
+  typing = setInterval(() => { el.textContent = word.slice(0, ++i); if (i >= word.length) clearInterval(typing); }, 80);
+}
+function say(el, text) {   // a quick typed reaction
+  clearInterval(quipT); el.hidden = false;
+  if (calm()) { el.textContent = text; return; }
+  el.textContent = ''; let i = 0;
+  quipT = setInterval(() => { i += 2; el.textContent = text.slice(0, i); if (i >= text.length) clearInterval(quipT); }, 22);
+}
+const readTime = t => Math.min(3400, 1200 + t.length * 24);
+function countTo(el, to, dur, fmt) {
+  const f = fmt || k1, from = +el.dataset.v || 0; el.dataset.v = to; cancelAnimationFrame(+el.dataset.raf || 0);
+  if (calm() || Math.abs(to - from) < 1000) { el.textContent = f(to); return; }
+  const t0 = performance.now(), d = dur || 650;
+  const step = t => { const p = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - p, 3); el.textContent = f(from + (to - from) * e); if (p < 1) el.dataset.raf = requestAnimationFrame(step); };
+  el.dataset.raf = requestAnimationFrame(step);
+}
+
+/* moving between screens */
+function show(step, quiet) {
+  clearTimeout(advT); clearInterval(quipT);
+  if (step !== 'think') thinkT.forEach(clearTimeout);
+  state.step = step; save();
+  const i = STEPS.indexOf(step), id = step === 'result' ? 's-res' : step === 'think' ? 's-think' : i > 2 ? 's-q' : 's-' + step;
+  if (id === 's-q') drawQ(step);
+  if (step === 'type') drawTypes();
+  if (step === 'money') drawMoney();
+  document.querySelectorAll('[data-scr]').forEach(s => { s.hidden = s.id !== id; s.classList.remove('in'); });
+  const el = $(id); void el.offsetWidth; el.classList.add('in');
+  document.body.dataset.view = step === 'result' ? 'result' : 'quiz';
+  if (step === 'idea') { $('idea-quip').hidden = true; $('idea-quip').textContent = ''; }
+  $('prog').innerHTML = STEPS.map((s, j) => '<i class="' + (i < 0 || j < i ? 'done' : j === i ? 'now' : '') + '"></i>').join('');
+  $('prog').hidden = step === 'result';
+  $('back').hidden = !(i > 0);
+  $('over').hidden = step !== 'result';
+  scrollTo(0, 0);
+  if (!quiet) { const f = el.querySelector('[data-focus]'); if (f) f.focus({ preventScroll: true }); }
+}
+function back() { const i = STEPS.indexOf(state.step); if (i > 0) show(STEPS[i - 1]); }
+function nextFrom(k) { clearTimeout(advT); const i = STEPS.indexOf(k); if (k === 'years') think(); else show(STEPS[i + 1]); }
+
+/* 1: the idea */
+function growIdea() { const t = $('idea'); t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }
+function submitIdea() {
+  state.idea = $('idea').value.replace(/\s+/g, ' ').trim().slice(0, 280);
+  if (!state.idea) { const h = $('idea-hint'); h.textContent = 'Type it in a line, or tap I don’t have one yet.'; h.classList.add('warn'); $('idea').focus(); return; }
+  save(); say($('idea-quip'), 'Brilliant. Every idea is. Now let’s see if you’re ready.');
+  clearTimeout(advT); advT = setTimeout(() => show('type'), 1700);
+}
+
+/* 2: the kind of company */
+function drawTypes() {
+  const g = E.guess(state.idea);
+  if (!state.type && g) state.type = g;
+  const guessed = g && state.type === g;
+  $('types').innerHTML = E.TYPES.map((t, i) => '<button type="button" class="card-o" data-type="' + t.id + '" aria-pressed="' + (state.type === t.id) + '">' + (guessed && g === t.id ? '<em>My guess</em>' : '') + '<b>' + esc(E.CARD[t.id][0]) + '</b><span>' + esc(E.CARD[t.id][1]) + '</span></button>').join('');
+  $('type-s').textContent = guessed ? 'From your idea, I’d guess ' + E.GUESSED[g] + '. Change it if I’m wrong.' : 'Pick the closest. It sets your bottlenecks and how you would fund it.';
+  $('type-quip').hidden = true; $('type-next').hidden = !state.type;
+}
+function pickType(id) {
+  state.type = id; save();
+  document.querySelectorAll('[data-type]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === id)));
+  const t = E.SHORT[id] + '. Bottleneck one: ' + E.type(id).steps[0].t.toLowerCase() + '.';
+  say($('type-quip'), t); $('type-next').hidden = false;
+  clearTimeout(advT); advT = setTimeout(() => show('money'), readTime(t));
+}
+
+/* 3: the money */
+function drawMoney() { ['pay', 'saved', 'spend'].forEach(k => setNum(k)); paintTag(); }
+function setNum(k, from) {
+  const inp = $(k), r = $(k + '-r'), lo = +r.min, hi = +r.max, v = state[k], c = Math.max(lo, Math.min(hi, v));
+  if (from !== 'text') inp.value = v.toLocaleString('en-US');
+  inp.style.width = Math.max(3, inp.value.length + 0.4) + 'ch';
+  if (from !== 'range') r.value = c;
+  r.style.setProperty('--p', ((c - lo) / (hi - lo) * 100).toFixed(1) + '%');
+}
+function paintTag() {
+  const a = answers(), pr = E.price(a), rw = E.runway(a);
+  countTo($('tag-n'), pr.total, 320);
+  $('tag-s').textContent = pr.total < 1 ? 'No pay to give up. The price is your time.' : a.yrs + ' years of pay you’d give up, ' + k1(pr.given) + ', plus the ' + k1(pr.growth) + ' it would have earned invested.';
+  $('run').innerHTML = 'Your savings last <b>' + esc(E.months(rw.m)) + '</b> at that spending.';
+  document.querySelectorAll('[data-yrs]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.yrs === state.yrs)));
+}
+
+/* 4 to 8: five honest questions */
+function drawQ(k) {
+  const q = QS[k], n = STEPS.indexOf(k) + 1;
+  $('q-kick').textContent = n + ' of ' + STEPS.length;
+  $('q-h').textContent = q.h; $('q-s').textContent = q.s;
+  $('q-opts').setAttribute('aria-label', q.h);
+  $('q-opts').innerHTML = q.o.map((o, i) => '<button type="button" class="opt" data-q="' + k + '" data-v="' + o[0] + '" aria-pressed="' + (state[k] === o[0]) + '"><kbd>' + (i + 1) + '</kbd><span>' + esc(o[1]) + '</span></button>').join('');
+  $('q-quip').hidden = true; $('q-quip').textContent = '';
+  $('q-next').hidden = !state[k]; $('q-next').textContent = k === 'years' ? 'Add it up' : 'Next';
+}
+function choose(k, v) {
+  state[k] = v; save();
+  document.querySelectorAll('#q-opts .opt').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v)));
+  const t = QUIP[k](v, answers());
+  say($('q-quip'), t); $('q-next').hidden = false;
+  clearTimeout(advT); advT = setTimeout(() => nextFrom(k), readTime(t));
+}
+
+/* thinking: a short pause, one line at a time; a tap skips it */
+function thinkLines(a) {
+  const pr = E.price(a), rw = E.runway(a), ty = E.type(a.type);
+  return [state.idea ? 'Reading your idea' : 'Picturing a ' + ty.noun, pr.total < 1 ? 'Pricing your time' : 'Pricing ' + a.yrs + ' years of ' + usd(a.pay) + ' a year', 'Counting ' + E.months(rw.m) + ' of runway', 'Mapping the bottlenecks of a ' + ty.noun, 'Working out what you’d need to raise', 'Weighing five honest answers'];
+}
+function think() {
+  if (STEPS.some(k => k !== 'idea' && k !== 'money' && !state[k])) { show(STEPS.find(k => k !== 'idea' && k !== 'money' && !state[k])); return; }
+  show('think');
+  runTake();
+  const L = $('think-list');
+  L.innerHTML = thinkLines(answers()).map(t => '<li><i aria-hidden="true"></i><span>' + esc(t) + '</span></li>').join('');
+  $('think-word').dataset.w = ''; typeWord($('think-word'), 'Thinking');
+  const items = [].slice.call(L.children), step = 380, lead = 520;
+  thinkT.forEach(clearTimeout); thinkT = [];
+  items.forEach((li, i) => thinkT.push(setTimeout(() => { li.classList.add('on'); if (i) items[i - 1].classList.add('done'); }, lead + i * step)));
+  thinkT.push(setTimeout(() => items[items.length - 1].classList.add('done'), lead + items.length * step));
+  thinkT.push(setTimeout(reveal, lead + items.length * step + 450));
+}
+function reveal() { thinkT.forEach(clearTimeout); thinkT = []; if (state.step !== 'think') return; show('result'); drawResult(true); }
+
+/* the answer, in small blocks */
+const ICON = {
+  tag: 'M3 4h8l10 10-7 7L3 11z M7.5 7.5h.01',
+  glass: 'M6 3h12 M6 21h12 M7 3v3l5 6-5 6v3 M17 3v3l-5 6 5 6v3',
+  rise: 'M3 17l6-6 4 4 8-8 M15 7h6v6',
+  pie: 'M21 12a9 9 0 1 1-9-9v9z M15 3.5a9 9 0 0 1 5.5 5.5H15z',
+  code: 'M8 7l-5 5 5 5 M16 7l5 5-5 5 M13.5 4l-3 16',
+  cal: 'M4 5h16v16H4z M4 10h16 M8 3v4 M16 3v4',
+  cash: 'M2 6h20v12H2z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M6 12h.01 M18 12h.01',
+  receipt: 'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z M9 8h6 M9 12h6 M9 16h3',
+  spark: 'M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z',
+  eye: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
+  funnel: 'M3 4h18l-7 8.5V19l-4 2v-8.5z',
+  user: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c0-4 3.6-6 8-6s8 2 8 6',
+  users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M2 21c0-3.5 3-5.5 7-5.5s7 2 7 5.5 M16 3.6a4 4 0 0 1 0 6.8 M22 21c0-2.6-1.4-4.4-3.6-5.2',
+  coins: 'M12 9c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3z M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6 M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',
+  list: 'M3 7l2 2 4-4 M12 7h9 M3 15l2 2 4-4 M12 15h9',
+  ask: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M9.2 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4.5 M12 17.5h.01',
+  arrow: 'M7 17L17 7 M8 7h9v9',
+  goal: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 12h.01',
+  search: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M21 21l-5-5',
+  play: 'M7 4l13 8-13 8z',
+  copy: 'M9 9h11v11H9z M5 15H4V4h11v1',
+  again: 'M4 12a8 8 0 1 0 2.3-5.6 M4 4v4h4',
+  mega: 'M3 10v4l12 5V5z M15 9a3 3 0 0 1 0 6 M6 15v5h3',
+  box: 'M3 7l9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10',
+  shield: 'M12 3l8 3v6c0 5-3.6 8-8 9-4.4-1-8-4-8-9V6z',
+  factory: 'M3 21V10l6 4v-4l6 4V6l6 3v12z',
+  doc: 'M6 3h9l4 4v14H6z M14 3v5h5 M9 13h7 M9 17h7',
+  clock: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z M12 7v5l3 2',
+  pin: 'M12 21s-7-6.4-7-12a7 7 0 1 1 14 0c0 5.6-7 12-7 12z M12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
+  mail: 'M3 5h18v14H3z M3 6l9 7 9-7',
+  store: 'M4 9l1.5-5h13L20 9 M4 9v11h16V9 M4 9h16 M9 20v-6h6v6',
+  tool: 'M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2-.5-.5-2z',
+  video: 'M3 6h12v12H3z M15 10l6-3v10l-6-3'
+};
+const ic = (n, cls) => '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true"><path d="' + (ICON[n] || '') + '"/></svg>';
+const SICON = { build: 'code', customers: 'user', reach: 'mega', money: 'coins', people: 'users', supply: 'box', trust: 'shield', scale: 'rise', make: 'factory', rules: 'doc', time: 'clock', place: 'pin', own: 'mail' };
+const SBUILD = { goods: 'box', hard: 'tool', local: 'store', creator: 'video', service: 'list' };
+const stepIcon = (t, k) => (k === 'build' && SBUILD[t]) || SICON[k] || 'goal';
+const tagOf = x => x.next ? 'Start here' : x.s === 'done' ? 'Cleared' : x.s === 'covered' ? 'Covered' : x.s === 'start' ? 'Started' : 'Then';
+const STATUS = s => s === 1 ? 'Ready' : s === 0.5 ? 'Halfway' : 'Not yet';
+const NOTE_S = { soft: 'Carta’s 2025 medians. AI companies raise more.', market: 'Carta’s 2025 medians, spent market by market.', goods: 'Expect to raise less, and fund stock from sales.', hard: 'Plan for more money and more time. Look at grants.' };
+function readyRows(a) {
+  const rw = E.runway(a), c = E.checks(a), m = Math.floor(rw.m);
+  return [
+    { ic: 'glass', t: 'Runway', v: rw.m >= 120 ? 'Over 10 years' : m + ' of ' + rw.t + ' months', s: c.runway },
+    { ic: 'code', t: 'Builder', v: { yes: 'You', co: 'Your cofounder', not: 'Nobody yet' }[a.build], s: c.build },
+    { ic: 'cal', t: 'The years', v: { yes: 'All in', part: 'Part time', unsure: 'Not sure' }[a.years], s: c.years },
+    { ic: 'cash', t: 'First check', v: { me: 'You', ff: 'Friends and family', inv: 'An investor', none: 'Nobody yet' }[a.checks], s: c.checks },
+    { ic: 'receipt', t: 'Proof', v: { yes: 'Someone paid', said: 'Promises only', not: 'Nobody yet' }[a.proof], s: c.proof }
+  ];
+}
+function popIn(els, base) { els.forEach((el, i) => { el.classList.remove('pop'); el.style.setProperty('--dl', (base + i * 80) + 'ms'); void el.offsetWidth; el.classList.add('pop'); }); }
+function drawResult(fresh) {
+  const a = answers(), ty = E.type(a.type), pr = E.price(a), rw = E.runway(a), c = E.checks(a), v = E.verdict(a), st = E.steps(a), n = E.ready(c), pl = E.plan(a), co = a.build === 'co';
+  $('v-route').textContent = state.idea ? 'Should I build “' + short(state.idea, 110) + '”?' : 'Should I build a ' + ty.noun + '?';
+  if (fresh) $('v-word').dataset.w = '';
+  typeWord($('v-word'), E.WORD[v]);
+  $('v-brief').textContent = E.brief(a);
+
+  $('h-ready').textContent = 'Ready on ' + n + ' of 5';
+  $('rd').innerHTML = readyRows(a).map(x => '<li class="s' + (x.s === 1 ? '1' : x.s === 0.5 ? '5' : '0') + '">' + ic(x.ic) + '<p><b>' + esc(x.t) + '</b><span>' + esc(x.v) + '</span></p><em>' + STATUS(x.s) + '</em></li>').join('');
+  $('flip').innerHTML = ic('arrow') + '<span>' + esc(E.flipShort(a) || 'Nothing on our list is missing. The rest is the work.') + '</span>';
+
+  countTo($('n-price'), pr.total, 700, E.cash);
+  $('n-price-s').textContent = pr.total < 1 ? 'No pay to give up' : a.yrs + ' years of pay, invested';
+  document.querySelectorAll('[data-yrs]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.yrs === state.yrs)));
+  const lots = rw.m >= 120, m = lots ? 10 : Math.floor(rw.m), scaleMax = rw.t * 1.5;
+  $('n-run').textContent = lots ? '10+' : String(m); $('n-run-u').textContent = lots ? 'years' : m === 1 ? 'month' : 'months';
+  $('r-fill').style.width = '0%'; requestAnimationFrame(() => requestAnimationFrame(() => { $('r-fill').style.width = (Math.min(rw.m, scaleMax) / scaleMax * 100).toFixed(1) + '%'; }));
+  $('r-mark').style.left = (rw.t / scaleMax * 100).toFixed(1) + '%';
+  $('n-run-s').textContent = rw.short > 0 ? E.cash(rw.short) + ' short of ' + rw.t + ' months' : 'Clears our bar of ' + rw.t + ' months';
+  if (pl.raised) countTo($('n-raise'), pl.raised, 900, E.cash); else { $('n-raise').dataset.v = 0; $('n-raise').textContent = '$0'; }
+  $('n-raise-s').textContent = pl.raised ? 'From investors, over 5 years' : 'Grow from profit';
+  $('n-keep').textContent = Math.round(pl.end * 100) + '%';
+  $('n-keep-s').textContent = pl.path === 'boot' ? 'No investors' : co ? 'After a Series A, split two ways' : 'After a Series A';
+  $('n-beat').textContent = pl.beat;
+
+  $('pl-yrs').innerHTML = pl.yrs.map(y => { const p = Math.round(y.own * 100); return '<li' + (y.raise ? ' class="up"' : '') + '><p class="yn">Year<b>' + y.y + '</b></p><div><h4>' + esc(y.f) + '</h4><p class="mm">' + (y.raise ? ic('rise') : '') + esc(y.mm) + '</p><p class="tm">' + ic('users') + esc(y.tm) + '</p><div class="own"><i style="--w:' + p + '%"></i>' + (pl.path === 'boot' ? 'You own all of it' : 'Founders own ' + p + '%') + '</div></div></li>'; }).join('');
+  $('pl-note').textContent = pl.path === 'boot' ? 'No investors on this path. Profit pays for growth.' : NOTE_S[ty.id] || '';
+
+  const nx = st.next >= 0 ? st.list[st.next] : null;
+  $('steps').innerHTML = st.list.map((x, i) => '<li class="' + (x.s === 'done' ? 'done' : '') + (x.next ? ' next' : '') + '"><span class="nn">' + (i + 1) + '</span>' + ic(stepIcon(ty.id, x.k)) + '<h4>' + esc(x.t) + '</h4><small>' + tagOf(x) + '</small></li>').join('');
+  $('clear').innerHTML = ic('arrow') + '<p>' + (nx ? '<b>How to clear ' + esc(nx.t.toLowerCase()) + '</b>' + esc(nx.hs) : '<b>All five cleared</b>The rest is the work.') + '</p>';
+  if (fresh) { popIn([].slice.call($('rd').children), 150); popIn([].slice.call(document.querySelectorAll('.nt > *')), 500); popIn([].slice.call($('pl-yrs').children), 0); popIn([].slice.call($('steps').children), 0); }
+  paintTake(); renderAsk();
+  if (fresh && v === 2) confetti();
+}
+function confetti() {
+  if (calm()) return;
+  const box = document.createElement('div'), r = $('v-word').getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  box.className = 'conf'; box.setAttribute('aria-hidden', 'true');
+  box.innerHTML = Array.from({ length: 44 }, () => '<i style="left:' + x + 'px;top:' + y + 'px;--dx:' + Math.round(Math.random() * 640 - 320) + 'px;--dy:' + Math.round(Math.random() * 520 - 300) + 'px;--r:' + Math.round(Math.random() * 720 - 360) + 'deg"></i>').join('');
+  document.body.appendChild(box); setTimeout(() => box.remove(), 1700);
+}
+
+/* Claude: reads the idea and writes the take; the rules fill in when Claude is not here */
+const OFF = ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'];
+const NORETRY = ['refused', 'invalid_request', 'prompt_too_large', 'transform_error'];
+const ERRS = c => ({ rate_limited: 'Claude needs a short break. Try again in a minute.', session_expired: 'Sign in to Claude again, then try again.', refused: 'Claude would not answer that one. Try putting it another way.', empty_completion: 'Claude came back empty. Try putting it another way.', prompt_too_large: 'That was too long. Try a shorter question.', invalid_json: 'Claude’s answer came back in a shape I could not read.' })[c] || 'The connection dropped. Try again.';
+let SAMPLE = null, LIM = null, samplingOff = false;
+const sampleP = new Promise(res => {
+  const c = self.claude;
+  if (!c || typeof c.use !== 'function') { res(null); return; }
+  let done = false; const fin = v => { if (!done) { done = true; res(v || null); } };
+  Promise.resolve().then(() => c.use('sample')).then(fin, () => fin(null));
+  setTimeout(() => fin(null), 15000);
+});
+sampleP.then(s => { SAMPLE = typeof s === 'function' ? s : null; if (SAMPLE && typeof SAMPLE.limits === 'function') SAMPLE.limits().then(l => { LIM = l; renderAsk(); }, () => {}); renderAsk(); });
+
+const clean = (s, max) => {
+  let t = String(s == null ? '' : s).replace(/\*\*|__|`/g, '').replace(/\s+/g, ' ').trim();
+  t = t.replace(/(\d)\s*[\u2010-\u2015\u2212-]\s*(\$?\d)/g, '$1 to $2').replace(/\s+[\u2010-\u2015\u2212-]+\s+/g, ', ').replace(/[\u2013\u2014\u2015\u2212]/g, ', ').replace(/([A-Za-z])[\u2010\u2011-](?=[A-Za-z])/g, '$1 ').replace(/[\u2010-\u2015-]/g, ' ');
+  t = t.replace(/\s+,/g, ',').replace(/,\s*,/g, ',').replace(/\s{2,}/g, ' ').replace(/^,\s*/, '').trim();
+  return max && t.length > max ? t.slice(0, max - 1).replace(/\s+\S*$/, '') + '…' : t;
+};
+const cleanBlock = s => String(s == null ? '' : s).split('\n').map(l => clean(l.replace(/^\s*[\u2010-\u2015*•-]\s+/, ''))).join('\n').replace(/\n{3,}/g, '\n\n').trim();
+
+const TK = [
+  { k: 'brilliant', ic: 'spark', l: 'Why it’s brilliant' },
+  { k: 'truth', ic: 'eye', l: 'Honestly', c: 'w2' },
+  { k: 'bottleneck', ic: 'funnel', l: 'First bottleneck' },
+  { k: 'customer', ic: 'user', l: 'First customer' },
+  { k: 'money', ic: 'coins', l: 'The money' },
+  { k: 'steps', ic: 'list', l: 'Next 30 days', c: 'w2' },
+  { k: 'question', ic: 'ask', l: 'Answer this first', c: 'q' }
+];
+const TKK = TK.map(x => x.k);
+const CUST = {
+  soft: ['Ten who have the problem', 'Sell to them by hand, one at a time.'],
+  market: ['Sellers first, then buyers', 'Sign up sellers by hand, in one place.'],
+  goods: ['Strangers who reorder', 'Sell ten to strangers. Count the reorders.'],
+  hard: ['A pilot customer', 'Find a buyer willing to risk version one.'],
+  service: ['People who trust your work', 'Start with your network. Ask for referrals.'],
+  local: ['Your future regulars', 'The people already walking past your door.'],
+  creator: ['Your most loyal hundred', 'Sell something small to the ones who reply.']
+};
+const NEXT30 = {
+  soft: ['Write the problem in one sentence', 'Build the smallest version that solves it', 'Ask ten people to pay'],
+  market: ['Pick one city or one niche', 'Sign up ten sellers by hand', 'Make the first matches yourself'],
+  goods: ['Make ten, or find a small maker', 'Sell them to strangers', 'Count who comes back'],
+  hard: ['Write what the prototype must prove', 'List the certifications that apply', 'Ask three buyers about a pilot'],
+  service: ['Tell ten people you’re taking clients', 'Do the first job yourself', 'Set a price that scares you a little'],
+  local: ['Price the fit out and the rent', 'Count foot traffic at your hours', 'Start the permits now'],
+  creator: ['Pick one weekly format', 'Post four this month', 'Make more of what worked']
+};
+function fallbackTake(a) {
+  const st = E.steps(a), nx = st.next >= 0 ? st.list[st.next] : null, ty = E.type(a.type), pl = E.plan(a), c = E.checks(a), gaps = [];
+  if (c.runway < 1) gaps.push(c.runway ? 'Runway is halfway.' : 'Runway is short.');
+  if (!c.build) gaps.push('Nobody can build it yet.');
+  if (c.years < 1) gaps.push(a.years === 'part' ? 'Part time, for now.' : 'Not sure about the years.');
+  if (c.checks < 1) gaps.push(a.checks === 'none' ? 'No first check yet.' : 'Self funded, on thin savings.');
+  if (c.proof < 1) gaps.push(a.proof === 'said' ? 'Promises, no payments.' : 'Nobody has paid yet.');
+  return {
+    brilliant: state.idea ? 'Every idea is brilliant. Yours too. The idea is the cheap part.' : 'Every idea is brilliant. Yours is still out there.',
+    truth: gaps.length ? gaps.slice(0, 3).join(' ') : 'You have what you need. The rest is the work.',
+    bottleneck: nx ? { h: nx.t, t: nx.hs } : { h: 'The work', t: 'All five cleared. The rest is the work.' },
+    customer: { h: CUST[ty.id][0], t: CUST[ty.id][1] },
+    money: pl.path === 'boot' ? { h: 'No investors needed', t: 'Savings first. Then let profit pay for growth.' } : { h: 'Raise in rounds', t: 'Start with people who know you. Make them money.' },
+    steps: NEXT30[ty.id],
+    question: a.years !== 'yes' ? 'What would make you give it five years?' : a.build === 'not' ? 'Who will build the first version?' : a.proof !== 'yes' ? 'Who will pay before it’s finished?' : 'Will you still want this in year five?'
+  };
+}
+function facts(a) {   // what the tool worked out, in words Claude can use
+  const ty = E.type(a.type), pr = E.price(a), rw = E.runway(a), c = E.checks(a), v = E.verdict(a), L = E.lines(a), st = E.steps(a), pl = E.plan(a);
+  const who = { me: 'nobody else relies on their income', partner: 'a partner relies on their income', kids: 'their kids rely on their income' }[a.deps];
+  const ans = [
+    { yes: 'They can build the first version themselves.', co: 'A cofounder can build the first version.', not: 'Nobody on the team can build the first version yet.' }[a.build],
+    { yes: 'Someone has already paid them for it.', said: 'People said they would pay, but nobody has yet.', not: 'Nobody has paid yet.' }[a.proof],
+    { me: 'They would fund it from their own savings.', ff: 'Friends and family would write the first checks.', inv: 'An investor they know would write the first check.', none: 'Nobody has offered to back them yet.' }[a.checks],
+    { yes: 'They can give it three to five years, full time.', part: 'They would start part time.', unsure: 'They are not sure they can give it three to five years.' }[a.years]
+  ].join(' ');
+  const miss = L.filter(x => x.s < 1).map(x => x.t.toLowerCase() + ' (' + x.tag.toLowerCase() + ')');
+  const bn = st.list.map(x => x.t + (x.s === 'done' ? ' (cleared)' : x.s === 'covered' ? ' (covered: ' + x.note.toLowerCase() + ')' : x.s === 'start' ? ' (started: ' + x.note.toLowerCase() + ')' : '') + (x.next ? ' [start here]' : '')).join('; ');
+  return [
+    'The idea, in their words: ' + (state.idea ? '"' + state.idea + '"' : 'they have not picked an idea yet.'),
+    'Kind of company: ' + ty.noun + '.',
+    '',
+    'Their situation:',
+    'Pay: ' + usd(a.pay) + ' a year. Savings: ' + usd(a.saved) + '. Spending: ' + usd(a.spend) + ' a month, so savings last ' + E.months(rw.m) + '. The bar is ' + rw.t + ' months because ' + who + '.',
+    ans,
+    '',
+    'What the tool already showed them (use these facts, do not change or contradict them):',
+    'The answer: ' + E.WORD[v] + '. Ready on ' + E.ready(c) + ' of 5.' + (miss.length ? ' Not there yet: ' + miss.join(', ') + '.' : ''),
+    'What would change it: ' + E.flipText(a),
+    'Price of the idea: ' + k1(pr.total) + ', which is ' + a.yrs + ' years of pay plus what it would have earned invested at 6.7% a year after inflation.',
+    'Usual bottlenecks for a ' + ty.noun + ', in order: ' + bn + '.',
+    'Money over five years: ' + pl.lead + ' ' + pl.be
+  ].join('\n');
+}
+const BELIEFS = [
+  'What How to Think believes:',
+  '1. Every idea is brilliant. Not every founder is ready.',
+  '2. A startup is one bottleneck after another. The first is usually technical: making the first version. AI makes it smaller. It does not make it go away.',
+  '3. You have to be ready to give it three to five years, full time. It feels like chewing glass. You cannot do it halfway.',
+  '4. The first money usually comes from people who know you. Be all in before you take it, then make them money. Fundraising is relationships that compound.',
+  '5. Knowledge and tools are everywhere now. What wins is taste, context and edge.'
+].join('\n');
+function takePrompt(a) {
+  return [
+    'You write the personal part of a result in "Should I Build?", a free tool from How to Think, a show about how to think. Someone just told it their startup idea and answered its questions. Write to them as "you", like a founder who has built and sold companies, talking over coffee: warm, direct and specific. Use what they told you. Every piece of advice must fit this idea, never generic startup advice. Be brief.',
+    '', BELIEFS, '', facts(a), '',
+    'Reply with exactly seven lines and nothing else. Each line is one JSON object, in this order. Stay inside the word limits: every extra word costs the reader.',
+    '{"k":"brilliant","t":"What is genuinely brilliant about this idea. At most 16 words."}',
+    '{"k":"truth","t":"An honest read of whether they are ready, from their own answers. At most 20 words. It must agree with the answer above."}',
+    '{"k":"bottleneck","h":"Their first bottleneck for this idea, 2 to 4 words","t":"How to clear it. At most 14 words."}',
+    '{"k":"customer","h":"Who the first paying customer is, 2 to 5 words","t":"Exactly where to find them. At most 12 words."}',
+    '{"k":"money","h":"The money call for this idea, 2 to 5 words","t":"How much, when and why. At most 16 words."}',
+    '{"k":"steps","a":["First thing to do in the next 30 days, at most 7 words","Second","Third"]}',
+    '{"k":"question","t":"The one hard question they must answer before they start. At most 12 words."}',
+    '',
+    'Rules: plain words inside the JSON strings, no markdown. Never use dashes or hyphens of any kind: write "to" for ranges and split compound words. Each step starts with a verb. No emoji. Promise nothing. Do not restate the price of the idea, the runway or the raise; the page shows them. Do not invent statistics, or facts about real companies or people. If the idea is unclear or missing, say so kindly and give advice for their kind of company.'
+  ].join('\n');
+}
+
+let TAKE = { key: '', src: 'idle', d: {}, err: '', retry: false }, takeCtl = null, waitT = 0;
+const keyOf = a => JSON.stringify([state.idea, a.type, a.pay, a.saved, a.spend, a.yrs, a.deps, a.build, a.proof, a.checks, a.years]);
+const jsonOf = s => { s = String(s).trim(); const i = s.indexOf('{'), j = s.lastIndexOf('}'); if (i < 0 || j <= i) return null; try { return JSON.parse(s.slice(i, j + 1)); } catch (e) { return null; } };
+function take1(o) {
+  if (!o || typeof o !== 'object') return;
+  const k = String(o.k || '');
+  if (k === 'steps') { const a = Array.isArray(o.a) ? o.a : Array.isArray(o.t) ? o.t : null; const s = a ? a.slice(0, 3).map(x => clean(x, 90)).filter(Boolean) : []; if (s.length) TAKE.d.steps = s; }
+  else if (k === 'bottleneck' || k === 'customer' || k === 'money') { const h = clean(o.h, 60), t = clean(o.t, 180); if (h || t) TAKE.d[k] = { h, t }; }
+  else if (TKK.includes(k)) { const t = clean(o.t, 220); if (t) TAKE.d[k] = t; }
+  else return;
+  paintTake();
+}
+function parseAll(text) {   // in case the lines came back as one array or one line
+  const t = String(text || ''), i = t.indexOf('['), j = t.lastIndexOf(']');
+  if (i >= 0 && j > i) { try { const v = JSON.parse(t.slice(i, j + 1)); if (Array.isArray(v)) v.forEach(take1); } catch (e) { /* not an array */ } }
+  (t.match(/\{[^{}]*\}/g) || []).forEach(m => { try { take1(JSON.parse(m)); } catch (e) { /* skip */ } });
+}
+async function runTake(force) {
+  const a = answers(), key = keyOf(a);
+  if (!force && TAKE.key === key && (TAKE.src === 'claude' || TAKE.src === 'wait' || (TAKE.src === 'rules' && !TAKE.retry))) { paintTake(); return; }
+  if (takeCtl) takeCtl.abort();
+  const ctl = takeCtl = new AbortController();
+  TAKE = { key, src: 'wait', d: {}, err: '', retry: false }; paintTake();
+  const s = await sampleP;
+  if (ctl !== takeCtl) return;
+  if (!s || samplingOff) { finishTake(a, ctl, 'off'); return; }
+  let pending = '';
+  const eat = ({ delta }) => { if (ctl !== takeCtl) return; const parts = (pending + delta).split('\n'); pending = parts.pop(); parts.forEach(l => take1(jsonOf(l))); };
+  try {
+    const r = await s(takePrompt(a), { signal: ctl.signal, onText: eat });
+    if (ctl !== takeCtl) return;
+    if (pending.trim()) take1(jsonOf(pending));
+    if (Object.keys(TAKE.d).length < TK.length) parseAll(r && r.text);
+    finishTake(a, ctl, Object.keys(TAKE.d).length ? '' : 'invalid_json');
+  } catch (e) {
+    if (ctl !== takeCtl) return;
+    const code = (e && e.code) || 'upstream_error';
+    if (e && e.text) String(e.text).split('\n').forEach(l => take1(jsonOf(l)));
+    if (OFF.includes(code)) { samplingOff = true; renderAsk(); }
+    finishTake(a, ctl, code);
+  }
+}
+function finishTake(a, ctl, code) {
+  if (ctl !== takeCtl) return;
+  takeCtl = null;
+  const fb = fallbackTake(a), got = Object.keys(TAKE.d).length, quiet = code === 'off' || code === 'cancelled' || OFF.includes(code);
+  if (!got) { TAKE.src = 'rules'; TAKE.d = fb; TAKE.err = quiet ? '' : ERRS(code) + ' This one is built from your answers.'; TAKE.retry = !quiet && !NORETRY.includes(code); }
+  else {
+    TAKE.src = 'claude';
+    const gap = TKK.filter(k => !(k in TAKE.d)); gap.forEach(k => { TAKE.d[k] = fb[k]; });
+    TAKE.err = code && !quiet ? 'Claude was cut short, so the rest is from your answers.' : ''; TAKE.retry = !!code && !quiet && !NORETRY.includes(code);
+  }
+  paintTake(); save();
+}
+function paintTake() {
+  const g = $('tg'); if (!g) return;
+  if (!g.firstChild) g.innerHTML = TK.map(x => '<div class="tk' + (x.c ? ' ' + x.c : '') + '" data-k="' + x.k + '"><p class="lb">' + ic(x.ic) + esc(x.l) + '</p><div class="tc"></div></div>').join('');
+  const wait = TAKE.src === 'wait';
+  TK.forEach(x => {
+    const el = g.querySelector('[data-k="' + x.k + '"]'), c = el.querySelector('.tc'), v = TAKE.d[x.k], sig = v ? JSON.stringify(v) : wait ? 'sk' : '';
+    el.hidden = !v && !wait;
+    if (c.dataset.sig === sig) return;
+    c.dataset.sig = sig;
+    if (!v) { c.innerHTML = wait ? '<i class="skl"></i><i class="skl"></i>' : ''; return; }
+    if (x.k === 'steps') c.innerHTML = '<ol>' + v.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>';
+    else if (typeof v === 'object') c.innerHTML = (v.h ? '<p class="h">' + esc(v.h) + '</p>' : '') + (v.t ? '<p class="t">' + esc(v.t) + '</p>' : '');
+    else c.innerHTML = '<p class="t">' + esc(v) + '</p>';
+    popIn([c], 0);
+  });
+  $('take-dot').hidden = !wait; $('take-stop').hidden = !wait;
+  clearInterval(waitT);
+  if (wait) {
+    if (TKK.some(k => TAKE.d[k])) $('take-by').textContent = 'Claude is writing';
+    else { const W = ['Claude is reading your idea', 'Looking for what’s brilliant', 'Finding your first bottleneck', 'Picturing your first customer', 'Working out the money']; let i = 0; $('take-by').textContent = W[0]; waitT = setInterval(() => { i = (i + 1) % W.length; $('take-by').textContent = W[i]; }, 2400); }
+  } else $('take-by').textContent = TAKE.src === 'rules' ? 'Built from your answers' : TAKE.src === 'claude' ? 'Written for you by Claude' : '';
+  $('take-err').hidden = !TAKE.err; $('take-err-t').textContent = TAKE.err; $('take-retry').hidden = !TAKE.retry;
+}
+
+/* ask me anything: questions go to Claude with everything above */
+let chatCtl = null;
+const ht = o => o ? [o.h, o.t].filter(Boolean).join('. ') : '';
+function chatRules() {
+  const d = TAKE.d || {}, tk = TAKE.src === 'claude' ? ['Why it is brilliant: ' + (d.brilliant || ''), 'Honestly: ' + (d.truth || ''), 'First bottleneck: ' + ht(d.bottleneck), 'First customer: ' + ht(d.customer), 'The money: ' + ht(d.money), 'Next 30 days: ' + (d.steps || []).join('; '), 'The question to answer first: ' + (d.question || '')].join('\n') : '';
+  return ['You are the adviser inside "Should I Build?", a free tool from How to Think, a show about how to think. This person used the tool and now asks you questions. Answer like a founder who has built and sold companies: warm, direct and specific to their idea and their numbers. Under 80 words, short sentences. Plain text, no markdown, no bullet points unless they ask for steps. Never use dashes or hyphens of any kind. Do not invent statistics, or facts about real companies or people. This is not financial, legal or tax advice; say so in one short line only when they ask you to decide something about money, law or taxes.',
+    '', BELIEFS, '', facts(answers()), tk ? '\nWhat you already told them:\n' + tk : '', '', 'Their questions follow.'].join('\n');
+}
+function chatTurns(m) {
+  const turns = [{ role: 'user', content: chatRules() }];
+  state.chat.filter(x => x !== m && x.st === 'ok' && !x.web && x.a).slice(-4).forEach(x => { turns.push({ role: 'user', content: x.q }, { role: 'assistant', content: x.a }); });
+  turns.push({ role: 'user', content: m.q });
+  return turns;
+}
+const searchPrompt = () => 'Search the web for companies or products that already do something close to this startup idea: "' + state.idea + '" (' + E.type(answers().type).noun + ').\nReply in plain text, no markdown. Up to four lines, one per company, each written as: Name: what they do, in under 15 words. How this idea could stand apart, in under 15 words.\nThen one last line that starts with "The gap:" and names the opening nobody owns yet, in one sentence.\nIf nothing close exists, say so in one line and what that might mean.\nNever use dashes or hyphens of any kind.';
+function renderAsk() {
+  const on = !!SAMPLE && !samplingOff;
+  $('ask-s').hidden = !on; if (!on) return;
+  const a = answers(), v = E.verdict(a), busy = !!chatCtl;
+  const chips = [['user', 'How do I find my first ten customers?'], ['arrow', v < 2 ? 'What would make the answer Build it?' : 'What usually kills an idea like this?'], ['coins', 'Should I raise money or bootstrap it?'], a.build === 'not' ? ['code', 'How do I build it if I can’t code?'] : ['box', 'What should I build first?']];
+  if (LIM && LIM.webSearch && state.idea) chips.push(['search', 'Who else is doing this?', 1]);
+  $('ask-chips').innerHTML = chips.map(c => '<button type="button" class="chip" data-ask="' + esc(c[1]) + '"' + (c[2] ? ' data-web="1"' : '') + (busy ? ' disabled' : '') + '>' + ic(c[0]) + '<span>' + esc(c[1]) + '</span></button>').join('');
+  $('ask-go').disabled = busy; $('ask-stop').hidden = !busy;
+  drawChat();
+}
+function drawChat() {
+  $('chat').innerHTML = state.chat.map((m, i) => '<p class="cq">' + esc(m.q) + '</p><div class="ca' + (m.st === 'wait' && !m.a ? ' wait' : '') + '" id="ca' + i + '">' + (m.a ? esc(m.a) : m.st === 'wait' ? (m.web ? 'Searching the web…' : 'Thinking…') : '') +
+    (m.src && m.src.length ? '<ul class="src">' + m.src.map(s => '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.title || s.url.replace(/^https:\/\//, '').split('/')[0]) + '</a></li>').join('') + '</ul>' : '') +
+    (m.err ? '<p class="cerr">' + esc(m.err) + '</p>' : '') + '</div>').join('');
+}
+async function ask(q, web) {
+  q = String(q || '').replace(/\s+/g, ' ').trim().slice(0, 500);
+  const s = SAMPLE; if (!q || chatCtl || !s || samplingOff) return;
+  const m = { q, a: '', st: 'wait', web: !!web };
+  state.chat.push(m); while (state.chat.length > 8) state.chat.shift();
+  const ctl = chatCtl = new AbortController();
+  renderAsk();
+  const paint = () => { const el = $('ca' + state.chat.indexOf(m)); if (el) { el.classList.remove('wait'); el.textContent = m.a; } };
+  try {
+    const opts = { signal: ctl.signal, onText: ({ text }) => { m.a = cleanBlock(text); paint(); } };
+    const r = web ? await s(searchPrompt(), Object.assign(opts, { webSearch: true })) : await s(chatTurns(m), Object.assign(opts, { cache: false }));
+    m.a = cleanBlock(r && r.text); m.st = 'ok';
+    if (web && r && Array.isArray(r.sources)) m.src = r.sources.filter(x => x && typeof x.url === 'string' && /^https:\/\//.test(x.url)).slice(0, 6).map(x => ({ url: x.url, title: clean(x.title || '', 90) }));
+  } catch (e) {
+    const code = (e && e.code) || 'upstream_error';
+    m.st = 'err'; if (e && e.text) m.a = cleanBlock(e.text);
+    if (OFF.includes(code)) samplingOff = true;
+    m.err = code === 'cancelled' ? 'Stopped.' : OFF.includes(code) ? 'Claude is not available here.' : ERRS(code);
+  }
+  chatCtl = null; save(); renderAsk();
+}
+
+/* the story: a few slides to screenshot and share */
+let story = [], stI = 0, stT = 0, shareS = '';
+const TONE = ['dark', 'paper', 'green'];
+const slide = (tone, label, big, sub) => '<div class="st-slide st-' + tone + '"><p class="st-l">' + label + '</p><p class="st-b disp">' + big + '</p>' + (sub || '') + '</div>';
+const sub = t => '<p class="st-s">' + t + '</p>';
+const firstSentence = s => (String(s || '').match(/^.*?[.!?](\s|$)/) || [String(s || '')])[0].trim();
+function buildStory() {
+  const a = answers(), ty = E.type(a.type), pr = E.price(a), rw = E.runway(a), c = E.checks(a), v = E.verdict(a), L = E.lines(a), st = E.steps(a), n = E.ready(c), pl = E.plan(a), word = E.WORD[v];
+  const nx = st.next >= 0 ? st.list[st.next] : null, tb = TAKE.d.bottleneck, bn = tb && tb.h ? tb : nx ? { h: nx.t, t: nx.hs } : null;
+  story = [
+    slide('dark', 'You asked', 'Should I <span class="bar">build?</span>', sub((state.idea ? '“' + esc(short(state.idea, 90).replace(/[.!?…]*$/, '')) + '.” ' : 'A ' + esc(ty.noun) + '. ') + 'On ' + usd(a.pay) + ' a year, with ' + E.months(rw.m) + ' of savings.')),
+    slide('green', 'The price of your idea', k1(pr.total), sub(pr.total < 1 ? 'You give up no pay. The price is your time.' : a.yrs + ' years of pay I would give up, plus what it would have earned invested.')),
+    slide('paper', 'Your runway', esc(E.up(E.months(rw.m))), sub('Our bar is ' + rw.t + ' months. ' + (rw.short > 0 ? 'You are ' + usd(rw.short) + ' short.' : 'You clear it.'))),
+    slide('dark', 'What I think you’ll need to raise', pl.raised ? esc(pl.big) : 'Nothing', sub(pl.raised ? 'Over five years, on the usual path. You would end up with about ' + Math.round(pl.end * 100) + '% of the company.' : 'Fund it from savings, then from profit. You keep all of it.')),
+    bn ? slide('green', 'Your first bottleneck', esc(bn.h), sub(esc(firstSentence(bn.t)))) : '',
+    '<div class="st-slide st-paper"><p class="st-l">Ready on ' + n + ' of 5</p><ul class="st-list">' + L.map(x => '<li' + (x.s === 1 ? ' class="on"' : '') + '><span>' + x.tag + '</span>' + esc(x.t) + '</li>').join('') + '</ul></div>',
+    '<div class="st-slide st-' + TONE[v] + ' st-end"><p class="st-l">My answer</p><p class="st-b st-v disp">' + esc(word) + '</p>' + sub(v === 2 ? 'My idea costs ' + k1(pr.total) + '. I am ready to pay it.' : v === 1 ? 'My idea costs ' + k1(pr.total) + '. I will prove it on the side first.' : 'My idea costs ' + k1(pr.total) + '. I am keeping my pay and investing it, for now.') + '</div>'
+  ].filter(Boolean);
+  shareS = 'Should I build a company? My answer: ' + word + '. My idea costs ' + k1(pr.total) + '. Ready on ' + n + ' of 5. Should I Build, a free How to Think tool: ' + SITE + ' @thehowtothink';
+}
+function fullText() {
+  const a = answers(), ty = E.type(a.type), pr = E.price(a), rw = E.runway(a), v = E.verdict(a), n = E.ready(E.checks(a)), pl = E.plan(a), d = TAKE.d || {};
+  return [state.idea ? 'Should I build “' + state.idea + '”?' : 'Should I build a ' + ty.noun + '?', 'My answer: ' + E.WORD[v] + '. Ready on ' + n + ' of 5.', 'My idea costs ' + E.cash(pr.total) + '. Runway: ' + E.months(rw.m) + '.', 'To raise: ' + (pl.raised ? E.cash(pl.raised) + ' over five years' : 'nothing') + '.',
+    d.bottleneck && d.bottleneck.h ? 'First bottleneck: ' + d.bottleneck.h + '.' : '', d.customer && d.customer.h ? 'First customer: ' + d.customer.h + '.' : '', d.steps ? 'Next 30 days: ' + d.steps.map((s, i) => (i + 1) + ') ' + s).join(' ') : '', d.question ? 'Answer this first: ' + d.question : '', 'Should I Build, a free How to Think tool: ' + SITE].filter(Boolean).join('\n');
+}
+function showSlide(i) {
+  stI = Math.max(0, Math.min(story.length - 1, i)); clearTimeout(stT); const last = stI === story.length - 1;
+  $('st-body').innerHTML = story[stI];
+  $('st-bars').innerHTML = story.map((x, j) => '<i class="' + (j < stI ? 'done' : j === stI ? 'now' : '') + '"></i>').join('');
+  $('st-foot').hidden = !last; $('st-hint').hidden = last;
+  if (last) { const q = encodeURIComponent(shareS); $('sh-x').href = 'https://twitter.com/intent/tweet?text=' + q; $('sh-th').href = 'https://www.threads.net/intent/post?text=' + q; $('sh-wa').href = 'https://wa.me/?text=' + q; $('st-note').textContent = 'Screenshot this and send it to the person you would start it with. Or post it.'; }
+  $('story').className = 'story ' + ((/st-(dark|paper|green)/.exec(story[stI]) || ['', 'dark'])[1]);
+  if (!last && !calm()) stT = setTimeout(() => showSlide(stI + 1), 5200);
+}
+function playStory() { buildStory(); $('story').hidden = false; document.body.classList.add('in-story'); showSlide(0); }
+function endStory() { clearTimeout(stT); $('story').hidden = true; document.body.classList.remove('in-story'); }
+
+function startOver() { endStory(); show('idea'); $('idea').value = state.idea; growIdea(); }
+
+function wire() {
+  $('idea-f').addEventListener('submit', e => { e.preventDefault(); submitIdea(); });
+  $('idea').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submitIdea(); } });
+  $('idea').addEventListener('input', () => { state.idea = $('idea').value.slice(0, 280); const h = $('idea-hint'); h.textContent = 'One line is enough.'; h.classList.remove('warn'); growIdea(); save(); });
+  $('no-idea').addEventListener('click', () => { state.idea = ''; $('idea').value = ''; save(); say($('idea-quip'), 'No idea yet is fine. Let’s see if you’re ready for one.'); clearTimeout(advT); advT = setTimeout(() => show('type'), 1900); });
+  $('back').addEventListener('click', back);
+  $('over').addEventListener('click', startOver); $('over2').addEventListener('click', startOver);
+  $('type-next').addEventListener('click', () => { if (state.type) show('money'); });
+  $('money-next').addEventListener('click', () => show('deps'));
+  $('q-next').addEventListener('click', () => { if (state[state.step]) nextFrom(state.step); });
+  $('s-think').addEventListener('click', reveal);
+  document.addEventListener('click', e => {
+    const t = e.target.closest('[data-type]'); if (t) { pickType(t.dataset.type); return; }
+    const o = e.target.closest('[data-q]'); if (o) { choose(o.dataset.q, o.dataset.v); return; }
+    const y = e.target.closest('[data-yrs]');
+    if (y) { state.yrs = +y.dataset.yrs; save(); if (state.step === 'money') paintTag(); else if (state.step === 'result') drawResult(false); return; }
+    const c = e.target.closest('[data-ask]'); if (c && !c.disabled) ask(c.dataset.ask, !!c.dataset.web);
+  });
+  ['pay', 'saved', 'spend'].forEach(k => {
+    $(k).addEventListener('input', () => { const [lo, hi] = NUMS[k]; state[k] = Math.max(lo, Math.min(hi, parse($(k).value))); setNum(k, 'text'); paintTag(); save(); });
+    $(k).addEventListener('blur', () => setNum(k));
+    $(k).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); show('deps'); } });
+    $(k + '-r').addEventListener('input', () => { state[k] = +$(k + '-r').value; setNum(k, 'range'); paintTag(); save(); });
+  });
+  $('take-stop').addEventListener('click', () => { if (takeCtl) takeCtl.abort(); });
+  $('take-retry').addEventListener('click', () => runTake(true));
+  const send = () => { const v = $('ask-in').value; if (!v.trim() || chatCtl) return; $('ask-in').value = ''; ask(v); };
+  $('ask-f').addEventListener('submit', e => { e.preventDefault(); send(); });
+  $('ask-in').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
+  $('ask-stop').addEventListener('click', () => { if (chatCtl) chatCtl.abort(); });
+  $('play').addEventListener('click', playStory); $('play2').addEventListener('click', playStory);
+  const copy = (b, text) => b.addEventListener('click', () => {
+    const s = text(), lab = b.querySelector('span') || b, done = () => { const o = lab.textContent; lab.textContent = 'Copied'; setTimeout(() => { lab.textContent = o; }, 1600); };
+    const old = () => { const ta = document.createElement('textarea'); ta.value = s; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); try { if (document.execCommand('copy')) done(); } catch (e) { /* nothing copied */ } ta.remove(); };
+    try { navigator.clipboard.writeText(s).then(done, old); } catch (e) { old(); }
+  });
+  copy($('copy'), fullText); copy($('copy2'), fullText); copy($('st-copy'), () => shareS);
+  $('story').addEventListener('click', e => { if (e.target.closest('button, a')) return; const r = $('story').getBoundingClientRect(); showSlide(stI + (e.clientX - r.left < r.width / 3 ? -1 : 1)); });
+  $('st-close').addEventListener('click', endStory); $('st-more').addEventListener('click', endStory); $('st-again').addEventListener('click', startOver);
+  ['sh-ig', 'sh-tt'].forEach(id => $(id).addEventListener('click', () => { const ok = () => { $('st-note').textContent = 'Caption copied. Screenshot this slide, post it, and paste the caption.'; }; try { navigator.clipboard.writeText(shareS).then(ok, ok); } catch (e) { ok(); } }));
+  addEventListener('keydown', e => {
+    if (!$('story').hidden) { if (e.key === 'Escape') endStory(); else if (e.key === 'ArrowRight') showSlide(stI + 1); else if (e.key === 'ArrowLeft') showSlide(stI - 1); return; }
+    if (e.target.closest && e.target.closest('textarea, input') || e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = state.step;
+    if (QS[k] && /^[1-9]$/.test(e.key)) { const o = QS[k].o[+e.key - 1]; if (o) choose(k, o[0]); }
+    else if (k === 'type' && /^[1-7]$/.test(e.key)) pickType(E.TYPES[+e.key - 1].id);
+    else if (e.key === 'Enter' && !e.target.closest('button, a')) { if (QS[k] && state[k]) nextFrom(k); else if (k === 'type' && state.type) show('money'); else if (k === 'money') show('deps'); }
+  });
+  let exI = 0;
+  setInterval(() => { if (state.step !== 'idea' || $('idea').value) return; exI = (exI + 1) % EX.length; $('idea').placeholder = EX[exI]; }, 2600);
+}
+
+function start(saved) {   // put back what the viewer had
+  saved = saved && typeof saved === 'object' ? saved : {};
+  const ok = { type: E.TYPES.map(t => t.id), build: ['yes', 'co', 'not'], years: ['yes', 'part', 'unsure'], deps: ['me', 'partner', 'kids'], checks: ['me', 'ff', 'inv', 'none'], proof: ['yes', 'said', 'not'] };
+  {
+    Object.keys(ok).forEach(k => { if (ok[k].includes(saved[k])) state[k] = saved[k]; });
+    Object.keys(NUMS).forEach(k => { const v = saved[k]; if (typeof v === 'number' && v >= NUMS[k][0] && v <= NUMS[k][1]) state[k] = v; });
+    if ([3, 4, 5].includes(saved.yrs)) state.yrs = saved.yrs;
+    if (typeof saved.idea === 'string') state.idea = saved.idea.slice(0, 280);
+    if (Array.isArray(saved.chat)) state.chat = saved.chat.filter(m => m && typeof m.q === 'string' && typeof m.a === 'string').slice(-8).map(m => ({ q: m.q.slice(0, 500), a: m.a.slice(0, 4000), st: m.st === 'ok' ? 'ok' : 'err', web: !!m.web, err: m.st === 'ok' ? '' : (typeof m.err === 'string' ? m.err.slice(0, 200) : ''), src: Array.isArray(m.src) ? m.src.filter(x => x && typeof x.url === 'string' && /^https:\/\//.test(x.url)).slice(0, 6).map(x => ({ url: x.url, title: String(x.title || '').slice(0, 90) })) : [] }));
+    const step = saved.step === 'think' ? 'result' : saved.step;
+    state.step = STEPS.includes(step) || step === 'result' ? step : 'idea';
+  }
+  document.querySelectorAll('[data-ic]').forEach(el => el.insertAdjacentHTML('afterbegin', ic(el.dataset.ic, el.dataset.ic === 'play' ? 'f' : '')));
+  wire();
+  $('idea').value = state.idea; growIdea();
+  const done = ['type', 'deps', 'build', 'proof', 'checks', 'years'].every(k => state[k]);
+  if (state.step === 'result' && !done) state.step = 'idea';
+  if (state.step === 'result') { show('result', true); drawResult(false); runTake(); }
+  else show(state.step, true);
+  try { self.claude?.hot?.snapshot?.(() => state); } catch (e) { /* nothing to keep */ }
+}
+window.shouldIBuild = { state, answers, take: () => TAKE, show };
+self.claude?.hot?.ready ? self.claude.hot.ready(start) : start(self.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
