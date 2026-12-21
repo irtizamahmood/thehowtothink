@@ -112,20 +112,25 @@ a{color:inherit} button,input{font:inherit;color:inherit} [hidden]{display:none!
 .chip i{font:900 14px/1 var(--d);font-style:normal} .chip i:empty{display:none}
 .chip svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 .chip[aria-pressed=true] svg{display:none}
-.film{display:flex;gap:16px;align-items:center;text-decoration:none;margin:0 0 26px;max-width:600px}
-.film video,.film img{width:132px;aspect-ratio:9/16;object-fit:cover;background:var(--card);border:1px solid var(--line);flex:none}
-.film span{color:var(--soft);font-size:16px;line-height:1.45}
-.film b{display:block;font:900 22px/1.05 var(--d);text-transform:uppercase;color:var(--paper);margin-bottom:6px}
-.film u{color:var(--acc);text-decoration:none;font-weight:600}
-@media (min-width:920px){.film video{width:170px}}
-.stills{padding-top:64px;padding-bottom:10px}
-.stills h2{font-size:clamp(38px,8vw,64px);margin:0 0 22px}
-.sgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-@media (min-width:760px){.sgrid{grid-template-columns:repeat(4,1fr)}}
-.sgrid figure{margin:0}
-.sgrid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border:1px solid var(--line);background:var(--card)}
-.sgrid figcaption{color:var(--soft);font-size:14px;margin-top:8px}
-.sgrid figcaption b{color:var(--paper);display:block;font-size:15px}
+
+@media (min-width:920px){.hero{font-size:clamp(64px,7.4vw,108px)}}
+/* phone layout */
+@media (max-width:600px){
+ .ask{padding-top:6px}
+ .hero{font-size:clamp(50px,15vw,72px)}
+ .lead{font-size:17px;margin:14px 0 18px}
+ .panel{background:none;border:0;padding:0}
+ .tabs{position:sticky;top:0;z-index:25;background:var(--g);margin:0 -20px 6px;padding:8px 20px;border:0;border-bottom:1px solid var(--line);gap:4px}
+ .tabs button{min-height:42px;font-size:13px;border:1px solid var(--line)}
+ .field input{font-size:20px}
+ .seg{display:grid;grid-template-columns:repeat(4,1fr);width:100%}
+ .seg button{padding:10px 4px;font-size:14px}
+ .pri{margin-top:20px}
+ .chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+ .chip{width:100%;justify-content:flex-start;padding:0 12px;min-height:46px;font-size:14.5px;line-height:1.15;text-align:left}
+ .cg{margin-top:16px}
+ .go{position:sticky;bottom:10px;z-index:20;box-shadow:0 10px 30px rgba(0,0,0,.6);padding:17px}
+}
 
 .chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--ink)}
 .temp{margin:26px 0 0}
@@ -151,7 +156,6 @@ a{color:inherit} button,input{font:inherit;color:inherit} [hidden]{display:none!
   <div class="intro">
     <h1 class="hero disp">Should I<br><span class="bar">move?</span><span class="cur" aria-hidden="true"></span></h1>
     <p class="lead"><b>A tax is a price. Judge it by what it buys.</b> Type any two places, tell us what matters most to you, and we add up what you gain and what you lose. Or just get the tax numbers.</p>
-    <a class="film" href="https://www.instagram.com/thehowtothink/" target="_blank" rel="noopener"><video src="media/film.mp4" poster="media/film.jpg" autoplay muted loop playsinline aria-label="A clip from the film How to Think About Taxes"></video><span><b>From the film</b>How to Think About Taxes. Why I've never been more grateful to pay them. <u>Watch it</u></span></a>
   </div>
   <form id="ask-form" class="panel" autocomplete="off" novalidate>
     <div class="tabs" role="tablist" aria-label="What do you want to know">
@@ -394,15 +398,6 @@ body.in-story{overflow:hidden}
 </style>
 <section class="rule" aria-label="The rule"><div class="wrap"><p class="disp"><span class="dim">A tax is a price.</span><br>Judge it by what it <span class="bar">buys,</span> not by what you lose.</p></div></section>
 
-<section class="stills wrap" aria-label="From the film">
-  <h2 class="disp">From the <span class="bar">film</span></h2>
-  <div class="sgrid">
-    <figure><img src="media/still1.jpg" alt="Bars: what you keep each month in Oklahoma and California" loading="lazy"><figcaption><b>The price</b>About $188 a month more in California on $100,000.</figcaption></figure>
-    <figure><img src="media/still2.jpg" alt="A receipt of what the taxes buy" loading="lazy"><figcaption><b>The receipt</b>What that money buys.</figcaption></figure>
-    <figure><img src="media/still3.jpg" alt="Icons for weather, schools, safety, work and opportunity" loading="lazy"><figcaption><b>The whole picture</b>Add it all up, not just the tax.</figcaption></figure>
-    <figure><img src="media/still4.jpg" alt="A price tag that reads TAX" loading="lazy"><figcaption><b>The rule</b>Judge it by what it buys.</figcaption></figure>
-  </div>
-</section>
 
 <style>
 .how{padding-top:60px;padding-bottom:40px}
