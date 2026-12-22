@@ -229,6 +229,13 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .tk li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-size:17px;line-height:1.35;counter-increment:s} .tk li::before{content:counter(s);display:grid;place-items:center;width:24px;height:24px;background:var(--ink);color:var(--paper);font:900 13px/1 var(--d)}
 .tk.q{background:var(--acc)} .tk.q .lb{color:var(--ink)} .tk.q .t{font:900 clamp(22px,2.8vw,30px)/1.08 var(--d);text-transform:uppercase}
 .skl{display:block;height:12px;background:rgba(17,17,17,.12);animation:fade 1.2s ease-in-out infinite} .skl+.skl{width:65%} @keyframes fade{50%{opacity:.35}}
+.co{list-style:none;margin:0;padding:0;display:grid;gap:8px} @media (min-width:700px){.co{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.co li{border:1px solid var(--line);padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.co h4{font:900 22px/1.06 var(--d);text-transform:uppercase;margin:0;overflow-wrap:anywhere} .co .w{margin:0;font-size:15px;color:var(--soft)}
+.co .far{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-top:6px} .co .far i{height:8px;background:rgba(244,242,238,.12)} .co .far i.on{background:var(--acc)} .co .shut .far i.on{background:var(--dim)}
+.co .st{margin:0;font-weight:700;font-size:15px;color:var(--acc)} .co .shut .st{color:var(--soft)} .co .f{margin:0;font-size:17px;line-height:1.4}
+.co .so{font-size:14px;color:var(--dim);display:inline-flex;align-items:center;min-height:32px;align-self:flex-start}
+.co-b{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .t-err{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0 0;font-size:15px;font-weight:600;color:var(--soft)}
 .yrs{list-style:none;padding:0;margin:0;display:grid;gap:8px} @media (min-width:900px){.yrs{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .yrs li{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;padding:14px 16px;border:1px solid var(--line);background:var(--card)} @media (min-width:900px){.yrs li{grid-template-columns:1fr;gap:10px}}
@@ -276,6 +283,13 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
     <div class="bh"><h2 class="disp" id="h-take">My honest <span class="bar">take</span></h2><p class="by"><i class="dot" id="take-dot" hidden></i><span id="take-by"></span><button type="button" class="tool" id="take-stop" hidden>Stop</button></p></div>
     <div class="tg" id="tg" aria-live="polite"></div>
     <p class="t-err" id="take-err" hidden><span id="take-err-t"></span><button type="button" class="tool" id="take-retry">Try again</button></p>
+  </section>
+
+  <section class="blk" id="co-s" aria-labelledby="h-co">
+    <div class="bh"><h2 class="disp" id="h-co">Who’s <span class="bar">already there</span></h2><p class="by" id="co-by" aria-live="polite"></p></div>
+    <ul class="co" id="co"></ul>
+    <div class="clear" id="co-read"></div>
+    <div class="co-b"><button type="button" class="chip" id="co-go" hidden></button><span class="cap" id="co-err"></span></div>
   </section>
 
   <section class="blk" aria-labelledby="h-yrs">
@@ -411,6 +425,8 @@ body[data-view=quiz] .after{display:none}
       <li>Friends and family: a 2014 Kauffman Foundation survey, as cited by <a href="https://www.svb.com/blogs/lewis-hower/raising-startup-funds-friends-and-family" target="_blank" rel="noopener">Silicon Valley Bank</a>.</li>
       <li>Airbnb’s first engineer: <a href="https://www.ycombinator.com/companies/airbnb" target="_blank" rel="noopener">Y Combinator</a>. AI and code: <a href="https://techcrunch.com/2025/03/06/a-quarter-of-startups-in-ycs-current-cohort-have-codebases-that-are-almost-entirely-ai-generated" target="_blank" rel="noopener">TechCrunch</a> on the Winter 2025 batch, and <a href="https://www.techspot.com/community/topics/y-combinator-ceo-says-vibe-coding-is-rewriting-the-rules-of-startup-success.291232/" target="_blank" rel="noopener">Garry Tan</a> on who still has to debug it.</li>
     </ul></details>
+  <details><summary>How do you pick the similar companies?</summary>
+    <p>We keep a short list of real companies and match it to the words in your idea. If nothing matches, you see well known companies of the same kind. The bar has four steps: raising, growing, worth over $1 billion, then sold or public. Every fact carries its date and its source, checked on December 21, 2026. Private valuations are what investors agreed to on that date, not what the company would sell for today.</p></details>
   <details><summary>What is left out?</summary>
     <p>Taxes, what your shares could be worth if it works, and luck. Nobody can tell you whether your idea will work. This shows what it costs and whether you are ready to pay for it.</p>
     <p>Treat this as a place to start. It is not financial, tax or legal advice.</p></details>
@@ -485,6 +501,82 @@ const GUESS = [
 ];
 const guess = idea => { const s = String(idea || ''); for (const [id, re] of GUESS) if (re.test(s)) return id; return null; };
 const type = id => TYPES.find(t => t.id === id) || TYPES[0];
+/* similar companies: checked Dec 21 2026. g = steps on the bar (1 raising, 2 growing, 3 over $1B, 4 sold or public), x = shut */
+const CO = {
+  boatsetter: { n: 'Boatsetter', w: 'Boat rentals', g: 2, t: 'Growing', y: 2012, f: 'Raised about $75M. Merged with Getmyboat, Dec 2025.', u: 'https://www.cbinsights.com/company/boatsetter' },
+  getmyboat: { n: 'Getmyboat', w: 'Boat rentals', g: 4, t: 'Merged', y: 2013, f: 'Joined its biggest rival, Boatsetter, in Dec 2025.', u: 'https://www.cbinsights.com/company/getmyboat' },
+  airbnb: { n: 'Airbnb', w: 'Homes for short stays', g: 4, t: 'Public', y: 2008, f: 'Worth nearly $70B in late 2025.', u: 'https://commercialobserver.com/company/sonder/512' },
+  sonder: { n: 'Sonder', w: 'Apartments run like hotels', g: 4, x: 1, t: 'Shut down', f: 'Went public at about $2B. Closed in Nov 2025.', u: 'https://www.fastcompany.com/91447188/sonder-wework-hotel-marriott-rental' },
+  rover: { n: 'Rover', w: 'Pet sitters near you', g: 4, t: 'Sold', y: 2011, f: 'Blackstone paid $2.3B in Feb 2024.', u: 'https://www.rover.com/blog/press-release/blackstone-completes-acquisition-of-rover/' },
+  thumbtack: { n: 'Thumbtack', w: 'Local pros for home jobs', g: 3, t: 'Over $1B', y: 2008, f: 'Worth $3.2B in 2021. No new price since.', u: 'https://www.cbinsights.com/company/thumbtack/financials' },
+  sierra: { n: 'Sierra', w: 'AI that answers customers', g: 3, t: 'Over $1B', y: 2023, f: 'Worth $15.8B in May 2026.', u: 'https://sacra.com/c/sierra/' },
+  decagon: { n: 'Decagon', w: 'AI that answers customers', g: 3, t: 'Over $1B', f: 'Worth $4.5B in Jan 2026.', u: 'https://news.bloomberglaw.com/artificial-intelligence/ai-customer-support-startup-decagon-valued-at-4-5-billion' },
+  fin: { n: 'Fin', w: 'Support AI, once Intercom', g: 4, t: 'Sold', f: 'Salesforce paid about $3.6B in Sep 2026.', u: 'https://sacra.com/c/sierra/' },
+  lovable: { n: 'Lovable', w: 'Build apps by typing', g: 3, t: 'Over $1B', f: 'Worth $13.3B in Aug 2026.', u: 'https://www.techrepublic.com/article/news-lovable-400m-funding-13-3b-valuation/' },
+  replit: { n: 'Replit', w: 'Build apps by typing', g: 3, t: 'Over $1B', f: 'Worth $9B in Mar 2026. Tripled in six months.', u: 'https://www.trendingtopics.eu/replit-raises-400m-tripling-its-valuation-to-9-billion-in-six-months/' },
+  cursor: { n: 'Cursor', w: 'AI for people who code', g: 4, t: 'Sold', f: 'SpaceX bought it for $60B in Aug 2026.', u: 'https://thenextweb.com/news/spacex-cursor-acquisition-completed-gpu-fleet' },
+  overjet: { n: 'Overjet', w: 'AI for dentists', g: 2, t: 'Growing', y: 2018, f: 'Worth $550M in Mar 2024. Raised about $155M.', u: 'https://www.cbinsights.com/company/overjet/financials' },
+  harvey: { n: 'Harvey', w: 'AI for law firms', g: 3, t: 'Over $1B', f: 'Worth $11B in Mar 2026.', u: 'https://www.sacra.com/c/harvey' },
+  evenup: { n: 'EvenUp', w: 'AI for injury lawyers', g: 3, t: 'Over $1B', f: 'Worth over $2B in Oct 2025.', u: 'https://news.bloomberglaw.com/private-equity/harveys-8-billion-question-can-ai-startup-match-its-hype' },
+  strava: { n: 'Strava', w: 'Social app for athletes', g: 3, t: 'Over $1B', f: 'Worth $3.2B in Dec 2026. 250M users.', u: 'https://briefglance.com/articles/stravas-32b-valuation-and-crossover-backing-signal-an-imminent-ipo' },
+  whoop: { n: 'Whoop', w: 'Fitness band, no screen', g: 3, t: 'Over $1B', f: 'Worth $10.1B in Mar 2026.', u: 'https://www.aol.com/finance/whoop-ceo-raising-575-million-160340197.html' },
+  oura: { n: 'Oura', w: 'A ring that tracks sleep', g: 3, t: 'Over $1B', f: 'Worth about $11B in 2025. Filed to go public in 2026.', u: 'https://the5krunner.com/2025/09/22/oura-ring-maker-hits-11-billion-valuation-with-explosive-growth' },
+  figure: { n: 'Figure', w: 'Humanoid robots', g: 3, t: 'Over $1B', y: 2022, f: 'Worth $39B in Sep 2025.', u: 'https://sacra.com/c/figure-ai/' },
+  neura: { n: 'NEURA', w: 'Humanoid robots', g: 3, t: 'Over $1B', f: 'Worth about $7B in 2026.', u: 'https://memeburn.com/the-worlds-most-valuable-humanoid-robot-companies-in-2026/' },
+  coursera: { n: 'Coursera', w: 'Online courses', g: 4, t: 'Public', f: 'Merged with Udemy in May 2026.', u: 'https://axios.com/2026/05/11/coursera-udemy-ai-skills' },
+  udemy: { n: 'Udemy', w: 'Courses anyone can teach', g: 4, t: 'Merged', f: 'Joined its rival, Coursera, in May 2026.', u: 'https://builtin.com/articles/udemy-coursera-combination-20260603' },
+  eventbrite: { n: 'Eventbrite', w: 'Tickets for events', g: 4, t: 'Sale agreed', y: 2006, f: 'Worth $1.76B in 2018. Took a $500M offer in Dec 2025.', u: 'https://techcrunch.com/2025/12/02/bending-spoons-agrees-to-buy-eventbrite-for-500m-to-revive-stalled-brand' },
+  poppi: { n: 'Poppi', w: 'Prebiotic soda', g: 4, t: 'Sold', y: 2018, f: 'PepsiCo agreed to pay $1.95B in Mar 2025.', u: 'https://www.fooddive.com/news/pepsico-buys-poppi-2B-pepsi-purchase-prebiotic-healthy-soda-better-for-you-drink-olipop-simply-pop/742656/' },
+  olipop: { n: 'Olipop', w: 'Prebiotic soda', g: 3, t: 'Over $1B', y: 2018, f: 'Worth $1.85B in Feb 2025. Profitable.', u: 'https://www.just-drinks.com/news/pepsico-strikes-near-2bn-deal-to-buy-poppi/' },
+  rxbar: { n: 'RXBAR', w: 'Protein bars', g: 4, t: 'Sold', y: 2013, f: 'Kellogg paid $600M in 2017. It never raised money.', u: 'https://www.nosh.com/?p=102643' },
+  david: { n: 'David', w: 'Protein bars', g: 2, t: 'Growing', f: 'Raised $75M in 2025. Same founder as RXBAR.', u: 'https://fortune.com/2025/10/13/david-protein-bars-rx-venture-food-startups-cod/' },
+  rhode: { n: 'Rhode', w: 'Skincare', g: 4, t: 'Sold', y: 2022, f: 'e.l.f. agreed to pay up to $1B in 2025, three years in.', u: 'https://www.fastcompany.com/91585434/elf-rhode-acquisition-earnings' },
+  blank: { n: 'Blank Street', w: 'Small coffee shops', g: 2, t: 'Growing', y: 2020, f: 'One cart in 2020. Worth $650M in Aug 2026.', u: 'https://pulse2.com/blank-street-raises-75-million-in-primary-funding-led-by-general-atlantic-at-650-million-valuation/' },
+  thirdwave: { n: 'Third Wave', w: 'Coffee shops in India', g: 2, t: 'Growing', f: 'Worth about $210M in Aug 2026.', u: 'https://www.worldcoffeeportal.com/news/coffee-industry-investments-mergers-and-acquisitions-august-2026/' },
+  industrious: { n: 'Industrious', w: 'Shared offices', g: 4, t: 'Sold', y: 2012, f: 'CBRE bought it at an $800M value in Jan 2025.', u: 'https://commercialobserver.com/2025/01/cbre-acquires-coworking-industrious/' },
+  wework: { n: 'WeWork', w: 'Shared offices', g: 2, t: 'Rebuilt', y: 2010, f: 'Once $47B. Bankrupt in 2023, profitable again by 2025.', u: 'https://www.bisnow.com/news/national/coworking/a-year-post-bankruptcy-wework-is-profitable-mature-and-growing-again-129735' },
+  solidcore: { n: 'Solidcore', w: 'Pilates studios', g: 4, t: 'Sold', y: 2013, f: 'Began with $175K. The founder sold her stake for $88M in 2023.', u: 'https://www.aol.com/former-waitress-built-solidcore-fitness-172700576.html' },
+  brew: { n: 'Morning Brew', w: 'Business newsletter', g: 4, t: 'Sold', f: 'Worth $75M in 2020. Fully bought by 2025.', u: 'https://www.cbinsights.com/company/morning-brew/financials' },
+  hustle: { n: 'The Hustle', w: 'Business newsletter', g: 4, t: 'Sold', y: 2016, f: 'HubSpot paid around $27M in 2021. It had raised $1.3M.', u: 'https://techcrunch.com/2021/02/04/hubspot-acquires-media-startup-the-hustle/' },
+  substack: { n: 'Substack', w: 'Home for paid newsletters', g: 3, t: 'Over $1B', f: 'Worth $1.1B in July 2025.', u: 'https://ppc.land/morning-brew-inc-acquires-consumer-goods-media-brand-after-4x-revenue-growth/' }
+};
+const NICHE = [
+  [/\b(boats?|yachts?|jet skis?|marinas?)\b/i, ['boatsetter', 'getmyboat'], 'The two leaders merged. Own one marina they ignore.'],
+  [/\b(customers?\W+(e ?mails?|support|service|questions?|calls?)|support (bots?|agents?|tickets?)|help ?desk|chat ?bots?|call cent(er|re)s?)\b/i, ['sierra', 'decagon', 'fin'], 'The giants chase big companies. Small shops are the opening.'],
+  [/\b(coding|no code|app builder|website builder|developers|programmers)\b/i, ['lovable', 'replit', 'cursor'], 'Do not out build them. Pick one trade and know it better.'],
+  [/\b(dentists?|dental|orthodont\w*)\b/i, ['overjet', 'harvey', 'evenup'], 'One profession is enough. Harvey only needed lawyers.'],
+  [/\b(lawyers?|law firms?|legal|attorneys?)\b/i, ['harvey', 'evenup', 'overjet'], 'Harvey took the big firms. EvenUp took one kind of case. Go narrow.'],
+  [/\b(gyms?|pilates|yoga|fitness studio|workout studio)\b/i, ['solidcore'], 'One great studio first. The chain comes later.'],
+  [/\b(fitness|workouts?|runners|run club|sleep|wearables?|athletes)\b/i, ['strava', 'whoop', 'oura'], 'They count bodies. Coaching people is still open.'],
+  [/\b(courses?|tutor\w*|teach\w*|students?|online school|learn(ing)? (to|app|a)|homework)\b/i, ['coursera', 'udemy'], 'The course libraries merged. Results are worth more than videos.'],
+  [/\b(events?|tickets?|party planning|concerts?|weddings?)\b/i, ['eventbrite'], 'Selling tickets got cheap. Filling the room did not.'],
+  [/\b(pets?|dogs?|cats?|pupp(y|ies)|vets?)\b/i, ['rover'], 'Rover owns the sitter. Find what the owner still does alone.'],
+  [/\b(sodas?|drinks?|beverages?|juices?|water brand|energy drink|tea brand|matcha)\b/i, ['poppi', 'olipop'], 'Two brands made soda new again. Look for the next tired aisle.'],
+  [/\b(protein|snacks?|energy bars?|granola|cereal|cookies?|candy|food brand|sauces?)\b/i, ['rxbar', 'david'], 'RXBAR won gyms before stores. Pick your one place.'],
+  [/\b(skin ?care|makeup|cosmetics?|beauty|hair ?care|perfumes?)\b/i, ['rhode'], 'Attention came first, then the product. Build the crowd now.'],
+  [/\b(robots?|robotics|humanoids?|drones?)\b/i, ['figure', 'neura'], 'They raise billions for every job. You need one job.'],
+  [/\b(coffee|caf[eé]s?|espresso|tea shop|bakery)\b/i, ['blank', 'thirdwave'], 'It started with one cart. Prove one corner first.'],
+  [/\b(co ?working|room to work|work ?space|shared offices?)\b/i, ['industrious', 'wework'], 'The rent broke WeWork. Share the risk with the landlord.'],
+  [/\b(cleaning|cleaners?|plumb\w*|handym\w*|home repairs?|landscap\w*|lawn|movers|moving company)\b/i, ['thumbtack'], 'Finding a pro is solved. Trusting one is not.'],
+  [/\b(airbnb|vacation rentals?|short term rentals?|hotels?|villas?|travel|trips)\b/i, ['airbnb', 'sonder'], 'Airbnb never signed the leases. Sonder did.'],
+  [/\b(newsletters?|substack|blog|magazine|podcasts?|media company)\b/i, ['brew', 'hustle', 'substack'], 'Small raises, real exits. The email list was the asset.']
+];
+const KIN = {
+  soft: [['lovable', 'sierra', 'harvey'], 'The big ones picked one job and owned it.'],
+  market: [['airbnb', 'rover', 'boatsetter'], 'Each one started with a single kind of thing to book.'],
+  goods: [['poppi', 'rxbar', 'rhode'], 'Three brands, three buyers. Big companies buy what they can’t invent.'],
+  hard: [['whoop', 'oura', 'figure'], 'All of them raised a lot, for years. Plan for that.'],
+  service: [['thumbtack', 'rover', 'solidcore'], 'The ones that scaled made the service the same every time.'],
+  local: [['blank', 'solidcore', 'wework'], 'One location that works beats ten that don’t.'],
+  creator: [['brew', 'hustle', 'substack'], 'Small raises, real exits. The email list was the asset.']
+};
+function similar(idea, t) {
+  const s = String(idea || '').replace(/[\u2010-\u2015-]/g, ' ').replace(/[’']/g, ''), hit = NICHE.filter(x => x[0].test(s)), ids = [], kin = KIN[t] || KIN.soft;
+  for (let i = 0; i < 3; i++) hit.forEach(h => { if (h[1][i] && !ids.includes(h[1][i])) ids.push(h[1][i]); });
+  const near = Math.min(3, ids.length);
+  kin[0].forEach(k => { if (!ids.includes(k)) ids.push(k); });
+  return { near, list: ids.slice(0, 3).map(k => CO[k]), read: hit.length ? hit[0][2] : kin[1] };
+}
 const usd = n => '$' + Math.round(Math.max(0, n)).toLocaleString('en-US');
 const k1 = n => usd(Math.round(n / 1000) * 1000);
 const cash = n => { n = Math.max(0, n); return n >= 999500 ? '$' + (Math.round(n / 100000) / 10).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1000 ? '$' + Math.round(n / 1000) + 'K' : '$' + Math.round(n); };
@@ -642,7 +734,7 @@ function plan(a) {
     beat: pr.total < 1 ? 'Investors get their ' + cash(raised) + ' back first. Only then is your share worth anything.' : 'To beat investing your pay, it has to sell for over ' + cash(sell) + '.',
     note: NOTE[ty.id] || '' };
 }
-window.SIS = { R, TARGET, WORD, TYPES, CARD, SHORT, GUESSED, HOW, guess, type, usd, k1, cash, mil, money, list, up, months, runway, price, checks, score, ready, verdict, lines, why, flip, flipText, flipShort, brief, steps, plan };
+window.SIS = { R, TARGET, WORD, TYPES, CARD, SHORT, GUESSED, HOW, guess, type, usd, k1, cash, mil, money, list, up, months, runway, price, checks, score, ready, verdict, lines, why, flip, flipText, flipShort, brief, steps, plan, similar, CO, NICHE, KIN };
 }
 </script>
 
@@ -891,7 +983,8 @@ function drawResult(fresh) {
   $('steps').innerHTML = st.list.map((x, i) => '<li class="' + (x.s === 'done' ? 'done' : '') + (x.next ? ' next' : '') + '"><span class="nn">' + (i + 1) + '</span>' + ic(stepIcon(ty.id, x.k)) + '<h4>' + esc(x.t) + '</h4><small>' + tagOf(x) + '</small></li>').join('');
   $('clear').innerHTML = ic('arrow') + '<p>' + (nx ? '<b>How to clear ' + esc(nx.t.toLowerCase()) + '</b>' + esc(nx.hs) : '<b>All five cleared</b>The rest is the work.') + '</p>';
   if (fresh) { popIn([].slice.call($('rd').children), 150); popIn([].slice.call(document.querySelectorAll('.nt > *')), 500); popIn([].slice.call($('pl-yrs').children), 0); popIn([].slice.call($('steps').children), 0); }
-  paintTake(); renderAsk();
+  paintTake(); paintCo(); renderAsk();
+  if (fresh) popIn([].slice.call($('co').children), 0);
   if (fresh && v === 2) confetti();
 }
 function confetti() {
@@ -1099,6 +1192,48 @@ function paintTake() {
   $('take-err').hidden = !TAKE.err; $('take-err-t').textContent = TAKE.err; $('take-retry').hidden = !TAKE.retry;
 }
 
+/* similar companies: our checked list first; Claude can search the web for the exact idea */
+let KINS = { key: '', src: 'list', rows: [], read: '', srcs: [], err: '' }, coCtl = null;
+const coKey = () => JSON.stringify([state.idea, answers().type]);
+const FAR = ['Raising', 'Growing', 'Over $1B', 'Sold or public'];
+const coPrompt = () => 'Search the web for up to three real companies that do something close to this startup idea: "' + state.idea + '" (' + E.type(answers().type).noun + ').\nPrefer the closest matches over the most famous ones, and include a small or young one if you find it. Use only facts you found in the search. If nothing close exists, return only the last line.\nReply with one JSON object per line and nothing else.\nFor each company: {"n":"name","w":"what they do, under 6 words","g":1,"x":0,"y":2020,"f":"how far along they are, with the date, under 12 words","u":"https link where you found it"}\ng is how far along: 1 raising early money or just started, 2 growing, 3 worth over $1 billion, 4 sold or public. x is 1 only if it shut down. Leave out y if you do not know it.\nLast line: {"read":"the opening nobody owns yet, under 14 words"}\nNever use dashes or hyphens of any kind.';
+const okUrl = u => typeof u === 'string' && /^https:\/\/[^\s"'<>]+$/.test(u) ? u : '';
+function coRow(o) {
+  if (!o || typeof o.n !== 'string' || !o.n.trim() || typeof o.f !== 'string') return null;
+  const g = Math.max(1, Math.min(4, Math.round(+o.g) || 1)), x = +o.x === 1 ? 1 : 0, y = Math.round(+o.y);
+  return { n: clean(o.n, 40), w: clean(o.w || '', 60), g, x, t: x ? 'Shut down' : FAR[g - 1], y: y > 1800 && y < 2100 ? y : 0, f: clean(o.f, 110), u: okUrl(o.u) };
+}
+function paintCo() {
+  const a = answers(), key = coKey();
+  if (KINS.key !== key) { if (coCtl) { coCtl.abort(); coCtl = null; } const m = E.similar(state.idea, a.type); KINS = { key, src: 'list', near: m.near, rows: m.list, read: m.read, srcs: [], err: '' }; }
+  const K = KINS, wait = !!coCtl;
+  $('co-by').textContent = wait ? 'Searching the web for your exact idea' : K.src === 'web' ? 'Found by Claude just now. Check the links' : K.near === 3 ? 'Closest we know, checked Dec 2026' : K.near ? 'Closest first, then the same kind. Checked Dec 2026' : 'Same kind of company, checked Dec 2026';
+  $('co').innerHTML = K.rows.map(r => '<li' + (r.x ? ' class="shut"' : '') + '><h4>' + esc(r.n) + '</h4><p class="w">' + esc(r.w) + (r.y ? '. Since ' + r.y : '') + '</p><div class="far" role="img" aria-label="Step ' + r.g + ' of 4">' + [1, 2, 3, 4].map(i => '<i' + (i <= r.g ? ' class="on"' : '') + '></i>').join('') + '</div><p class="st">' + esc(r.t) + '</p><p class="f">' + esc(r.f) + '</p>' + (r.u ? '<a class="so" href="' + esc(r.u) + '" target="_blank" rel="noopener" aria-label="Source for ' + esc(r.n) + '">Source</a>' : '') + '</li>').join('');
+  $('co-read').hidden = !K.read; $('co-read').innerHTML = ic('arrow') + '<p><b>What I take from it</b>' + esc(K.read) + '</p>';
+  const can = !!SAMPLE && !samplingOff && LIM && LIM.webSearch && state.idea && K.src !== 'web';
+  $('co-go').hidden = !can; $('co-go').disabled = false; $('co-go').innerHTML = ic('search') + '<span>' + (wait ? 'Stop' : 'Search for my exact idea') + '</span>';
+  $('co-err').textContent = K.err;
+}
+async function findCo() {
+  if (coCtl) { coCtl.abort(); return; }
+  const s = SAMPLE; if (!s || samplingOff || !state.idea) return;
+  const ctl = coCtl = new AbortController(), K = KINS; K.err = ''; paintCo();
+  let err = '', rows = [], read = '';
+  try {
+    const r = await s(coPrompt(), { signal: ctl.signal, webSearch: true });
+    String((r && r.text) || '').split('\n').forEach(l => { const o = jsonOf(l), row = coRow(o); if (row) rows.push(row); else if (o && typeof o.read === 'string') read = clean(o.read, 120); });
+    if (!rows.length) err = read ? 'Nothing close came up. These are the nearest we know.' : 'That search came back empty. Try again.';
+  } catch (e) {
+    const code = (e && e.code) || 'upstream_error';
+    if (OFF.includes(code)) { samplingOff = true; renderAsk(); }
+    err = code === 'cancelled' ? '' : OFF.includes(code) ? 'Claude is not available here.' : ERRS(code);
+  }
+  if (coCtl !== ctl) return;
+  coCtl = null;
+  if (rows.length) KINS = { key: K.key, src: 'web', rows: rows.slice(0, 3), read, srcs: [], err: '' }; else K.err = err;
+  paintCo(); if (rows.length) popIn([].slice.call($('co').children), 0);
+}
+
 /* ask me anything: questions go to Claude with everything above */
 let chatCtl = null;
 const ht = o => o ? [o.h, o.t].filter(Boolean).join('. ') : '';
@@ -1116,10 +1251,10 @@ function chatTurns(m) {
 const searchPrompt = () => 'Search the web for companies or products that already do something close to this startup idea: "' + state.idea + '" (' + E.type(answers().type).noun + ').\nReply in plain text, no markdown. Up to four lines, one per company, each written as: Name: what they do, in under 15 words. How this idea could stand apart, in under 15 words.\nThen one last line that starts with "The gap:" and names the opening nobody owns yet, in one sentence.\nIf nothing close exists, say so in one line and what that might mean.\nNever use dashes or hyphens of any kind.';
 function renderAsk() {
   const on = !!SAMPLE && !samplingOff;
+  if (state.step === 'res' || !$('s-res').hidden) paintCo();
   $('ask-s').hidden = !on; if (!on) return;
   const a = answers(), v = E.verdict(a), busy = !!chatCtl;
   const chips = [['user', 'How do I find my first ten customers?'], ['arrow', v < 2 ? 'What would make the answer Build it?' : 'What usually kills an idea like this?'], ['coins', 'Should I raise money or bootstrap it?'], a.build === 'not' ? ['code', 'How do I build it if I can’t code?'] : ['box', 'What should I build first?']];
-  if (LIM && LIM.webSearch && state.idea) chips.push(['search', 'Who else is doing this?', 1]);
   $('ask-chips').innerHTML = chips.map(c => '<button type="button" class="chip" data-ask="' + esc(c[1]) + '"' + (c[2] ? ' data-web="1"' : '') + (busy ? ' disabled' : '') + '>' + ic(c[0]) + '<span>' + esc(c[1]) + '</span></button>').join('');
   $('ask-go').disabled = busy; $('ask-stop').hidden = !busy;
   drawChat();
@@ -1174,7 +1309,7 @@ function buildStory() {
 function fullText() {
   const a = answers(), ty = E.type(a.type), pr = E.price(a), rw = E.runway(a), v = E.verdict(a), n = E.ready(E.checks(a)), pl = E.plan(a), d = TAKE.d || {};
   return [state.idea ? 'Should I build “' + state.idea + '”?' : 'Should I build a ' + ty.noun + '?', 'My answer: ' + E.WORD[v] + '. Ready on ' + n + ' of 5.', 'My idea costs ' + E.cash(pr.total) + '. Runway: ' + E.months(rw.m) + '.', 'To raise: ' + (pl.raised ? E.cash(pl.raised) + ' over five years' : 'nothing') + '.',
-    d.bottleneck && d.bottleneck.h ? 'First bottleneck: ' + d.bottleneck.h + '.' : '', d.customer && d.customer.h ? 'First customer: ' + d.customer.h + '.' : '', d.steps ? 'Next 30 days: ' + d.steps.map((s, i) => (i + 1) + ') ' + s).join(' ') : '', d.question ? 'Answer this first: ' + d.question : '', 'Should I Build, a free How to Think tool: ' + SITE].filter(Boolean).join('\n');
+    d.bottleneck && d.bottleneck.h ? 'First bottleneck: ' + d.bottleneck.h + '.' : '', d.customer && d.customer.h ? 'First customer: ' + d.customer.h + '.' : '', d.steps ? 'Next 30 days: ' + d.steps.map((s, i) => (i + 1) + ') ' + s).join(' ') : '', d.question ? 'Answer this first: ' + d.question : '', KINS.rows.length ? 'Already there: ' + KINS.rows.map(r => r.n + ' (' + r.f.replace(/\.$/, '') + ')').join('; ') + '.' : '', 'Should I Build, a free How to Think tool: ' + SITE].filter(Boolean).join('\n');
 }
 function showSlide(i) {
   stI = Math.max(0, Math.min(story.length - 1, i)); clearTimeout(stT); const last = stI === story.length - 1;
@@ -1216,6 +1351,7 @@ function wire() {
   });
   $('take-stop').addEventListener('click', () => { if (takeCtl) takeCtl.abort(); });
   $('take-retry').addEventListener('click', () => runTake(true));
+  $('co-go').addEventListener('click', findCo);
   const send = () => { const v = $('ask-in').value; if (!v.trim() || chatCtl) return; $('ask-in').value = ''; ask(v); };
   $('ask-f').addEventListener('submit', e => { e.preventDefault(); send(); });
   $('ask-in').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } });
