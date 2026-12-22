@@ -1,16 +1,239 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <title>How to Think</title>
-<meta name="description" content="A free How to Think tool. See what you gain and what you lose by moving.">
+<meta name="claude:search" content="Homepage of How to Think, a show of short films, free tools and a coming podcast. The big logo types an episode topic into its red bar while a torn halftone print changes beside it. Below: a row of film posters, a red board of what comes next where a visitor can suggest a topic, the podcast room and two free tools (Should I Move and Should I Build). Dark poster style with heavy type.">
+<meta name="description" content="Knowledge is no longer an edge. How you think is. Short films, free tools and long conversations.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="How to Think">
-<meta property="og:title" content="Should I Move?">
-<meta property="og:description" content="See what you gain and what you lose by moving. A free How to Think tool.">
+<meta property="og:title" content="How to Think">
+<meta property="og:description" content="Knowledge is no longer an edge. How you think is. Short films, free tools and long conversations.">
 <meta property="og:url" content="https://thehowtothink.com/">
-<meta property="og:image" content="https://thehowtothink.com/move/og.png">
+<meta property="og:image" content="https://thehowtothink.com/home/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta http-equiv="refresh" content="0; url=/move/">
-<link rel="canonical" href="https://thehowtothink.com/move/">
-<script>location.replace('/move/' + location.hash)</script>
+<link rel="canonical" href="https://thehowtothink.com/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#121212">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121212'/%3E%3Crect x='4' y='11' width='16' height='10' fill='%23E8352B'/%3E%3Cpath d='M22 8h6M22 24h6M25 8v16' stroke='%23F4F2EE' stroke-width='2'/%3E%3C/svg%3E">
+<script>/* old links such as thehowtothink.com/#ca-ok belong to the tool */
+if(/^#(ca|t\d)/.test(location.hash)&&location.hostname.endsWith('thehowtothink.com'))location.replace('/move/'+location.hash)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@900&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--g:#121212;--paper:#F4F2EE;--soft:#B9B6AE;--dim:#8D8A84;--line:rgba(244,242,238,.16);--ink:#111;--red:#E8352B;--green:#22C55E;--orange:#FF5A1F;--acc:var(--red);--pad:max(20px,calc((100vw - 1240px)/2));--d:'Gabarito','Arial Black',Arial,sans-serif;--b:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--g);color:var(--paper);font:400 18px/1.55 var(--b);overflow-x:clip}
+a{color:inherit} button,input{font:inherit;color:inherit} img{display:block;max-width:100%} p{margin:0} ul{list-style:none;margin:0;padding:0}
+h1,h2,h3,.disp{font-family:var(--d);font-weight:900;text-transform:uppercase;letter-spacing:-.015em;line-height:1.02;margin:0}
+h2{font-size:clamp(44px,7.4vw,104px);text-wrap:balance}
+section{padding:clamp(72px,10vw,144px) var(--pad)}
+.bar{background:var(--acc);color:var(--ink);padding:.06em .16em .02em;display:inline-block}
+.cur{display:inline-block;position:relative;width:.3em;height:1.12em;vertical-align:-.16em;margin-left:.08em;animation:blink 1s steps(1) infinite}
+.cur::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:.07em;margin-left:-.035em;background:currentColor}
+.cur::after{content:"";position:absolute;inset:0;border-top:.07em solid;border-bottom:.07em solid}
+@keyframes blink{50%{opacity:0}}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:14px 24px;border:0;background:var(--paper);color:var(--ink);font:900 19px/1 var(--d);text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn:hover{background:#fff} .btn.line{background:none;color:var(--paper);box-shadow:inset 0 0 0 2px var(--line)} .btn.line:hover{box-shadow:inset 0 0 0 2px var(--paper)}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
-<body style="background:#121212;color:#F4F2EE;font-family:system-ui,sans-serif"><a style="color:#22C55E" href="/move/">Should I Move</a></body></html>
+<body>
+
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px 28px;padding:18px var(--pad);font-weight:600;font-size:17px}
+.top nav{display:flex;gap:clamp(16px,2.4vw,32px)} .top a{text-decoration:none;padding:10px 0} .top a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+@media (max-width:600px){.top{font-size:16px} .top .out a:not(:first-child){display:none}}
+.hero{position:relative;padding-top:clamp(20px,3vw,40px);padding-bottom:clamp(56px,7vw,96px);min-height:min(calc(100svh - 80px),860px)}
+.hero h1{position:relative;z-index:2}
+.hero h1>span{display:block;white-space:nowrap}
+.h1a{font-size:min(13.1vw,176px);line-height:.98}
+.h1b{font-size:min(5.2vw,67px);line-height:1.1;margin-top:.22em}
+.h1b .bar{min-width:2.7em;min-height:1.18em;vertical-align:bottom;transition:background .25s}
+.hero .print{position:absolute;z-index:1;right:var(--pad);top:min(calc(13.1vw + 20px),200px);width:min(39vw,510px);height:min(38vw,500px)}
+.print img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:right top;opacity:0;transform:rotate(1.2deg) translateY(14px);transition:opacity .28s,transform .45s cubic-bezier(.2,.8,.3,1)}
+.print img.on{opacity:1;transform:rotate(-1.6deg)}
+.say{position:relative;z-index:2;max-width:480px;margin-top:clamp(36px,6vw,84px);font-size:clamp(19px,1.7vw,22px);line-height:1.5;color:var(--soft)}
+.say b{display:block;color:var(--paper);font-weight:600}
+.acts{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.stop{position:relative;z-index:2;margin-top:22px;border:0;background:none;padding:10px 0;color:var(--dim);font-size:16px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+@media (max-width:760px){
+ .hero{min-height:0} .hero h1 .h1a{font-size:22.4vw;line-height:.95;white-space:normal} .h1b{font-size:8.1vw}
+ .hero .print{position:relative;right:auto;top:auto;width:100%;height:66vw;margin-top:26px} .print img{object-position:center}
+ .say{margin-top:26px} .acts .btn{flex:1 1 140px;padding-inline:10px;font-size:17px;white-space:nowrap}
+}
+</style>
+<header class="top">
+  <nav aria-label="On this page"><a href="#films">Films</a><a href="#podcast">Podcast</a><a href="#tools">Tools</a></nav>
+  <nav class="out" aria-label="Follow"><a href="https://www.instagram.com/thehowtothink/">Instagram</a><a href="https://www.youtube.com/@thehowtothink">YouTube</a><a href="https://x.com/thehowtothink">X</a></nav>
+</header>
+<main>
+<section class="hero" id="hero">
+  <h1 aria-label="How to Think"><span class="h1a" aria-hidden="true">How to think</span><span class="h1b" aria-hidden="true"><span class="bar" id="blank"></span><span class="cur"></span></span></h1>
+  <div class="print" id="print" aria-hidden="true"><img class="on" src="home/p_thinker.webp" alt=""></div>
+  <p class="say"><b>Knowledge is no longer an edge. How you think is.</b> Short films, free tools and, soon, long conversations with the people who got it right.</p>
+  <div class="acts"><a class="btn" href="#films">Watch the films</a><a class="btn line" href="#tools">Try the tools</a></div>
+  <button class="stop" id="stop" type="button" style="visibility:hidden">Stop the typing</button>
+</section>
+
+<style>
+.films{padding-inline:0;padding-top:clamp(40px,6vw,80px)}
+.films .hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 48px;padding-inline:var(--pad)}
+.films .hd p{max-width:420px;color:var(--soft)}
+.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:44px var(--pad) 26px;scrollbar-color:var(--dim) transparent;scrollbar-width:thin}
+.reel li{flex:none;width:clamp(248px,25vw,330px);scroll-snap-align:start}
+.reel a{display:block;text-decoration:none;font-weight:600}
+.reel img{width:100%;aspect-ratio:3/4;height:auto;background:#181818;box-shadow:0 0 0 1px var(--line);transition:box-shadow .15s}
+.reel a:hover img,.reel a:focus-visible img{box-shadow:0 0 0 4px var(--paper)} .reel a:focus-visible{outline:none}
+.reel span{display:block;margin-top:14px;line-height:1.3}
+.arrows{display:flex;gap:10px;padding-inline:var(--pad)}
+.arrows button{width:56px;height:56px;border:0;background:none;box-shadow:inset 0 0 0 2px var(--line);cursor:pointer} .arrows button:hover{box-shadow:inset 0 0 0 2px var(--paper)}
+.arrows svg{display:block;margin:auto;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6}
+</style>
+<section class="films" id="films">
+  <div class="hd"><h2>One belief.<br>Turned over.</h2><p>Short films on how to think about money, work and life, and how to think like the people who got it right. About a minute each.</p></div>
+  <ul class="reel" id="reel" tabindex="0" aria-label="Films, newest first">
+    <li><a href="https://youtube.com/shorts/0INdpN5yprg"><img src="home/c_startups.webp" width="660" height="880" alt="Why do the biggest funds keep backing technical founders?"><span>About startups</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=5nEc1qvBRVU"><img src="home/c_taxes.webp" width="660" height="880" alt="I have never been more grateful to pay taxes."><span>About taxes</span></a></li>
+    <li><a href="https://youtube.com/shorts/Xm5fcN1A7lk"><img src="home/c_mrbeast.webp" width="660" height="880" alt="I asked MrBeast how to grow my channel. I do not think he told me the full truth."><span>Like MrBeast</span></a></li>
+    <li><a href="https://youtube.com/shorts/UUUtpG8JbbM"><img src="home/c_negotiations.webp" width="660" height="880" alt="I negotiated against an 80 year old Harvard educated lawyer."><span>About negotiations</span></a></li>
+    <li><a href="https://youtube.com/shorts/1ULRKYA_TSk"><img loading="lazy" src="home/c_newyear.webp" width="660" height="880" alt="Do not start on January 1st."><span>About New Year’s resolutions</span></a></li>
+    <li><a href="https://youtube.com/shorts/7xkDEmn9JJg"><img loading="lazy" src="home/c_product.webp" width="660" height="880" alt="The product is cheap now."><span>About the product</span></a></li>
+    <li><a href="https://www.youtube.com/shorts/4HQEGyRq-XY"><img loading="lazy" src="home/c_wrong.webp" width="660" height="880" alt="Jeff Bezos told his shareholders to take a bet that loses 9 times out of 10."><span>About being wrong</span></a></li>
+    <li><a href="https://www.youtube.com/shorts/V6xjRNM2l2Y"><img loading="lazy" src="home/c_america.webp" width="660" height="880" alt="China has fallen further behind America."><span>About America</span></a></li>
+    <li><a href="https://www.youtube.com/shorts/7XfouvmvgTU"><img loading="lazy" src="home/c_curve.webp" width="660" height="880" alt="Popular just means late."><span>About the curve</span></a></li>
+    <li><a href="https://www.youtube.com/shorts/4TYp-pnzxYg"><img loading="lazy" src="home/c_edge.webp" width="660" height="880" alt="They were betting on how he thinks."><span>Is the edge</span></a></li>
+    <li><a href="https://www.youtube.com/shorts/fZ_SOOAjqRo"><img loading="lazy" src="home/c_buffett.webp" width="660" height="880" alt="No one wants to get rich slow."><span>Like Warren Buffett</span></a></li>
+  </ul>
+  <div class="arrows"><button type="button" id="prev" aria-label="Previous films"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" id="next" aria-label="More films"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button></div>
+</section>
+
+<style>
+.nextup{background:var(--red);color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px;margin-top:clamp(40px,5vw,72px)}
+.cols h3{font-size:22px;border-top:4px solid;padding-top:14px;margin-bottom:12px}
+.cols li{font:900 clamp(28px,3.1vw,42px)/1.14 var(--d);letter-spacing:-.015em;text-transform:uppercase}
+.fill{margin-top:clamp(56px,7vw,96px);font:900 clamp(30px,4.6vw,64px)/1.1 var(--d);letter-spacing:-.015em;text-transform:uppercase}
+.fill .row{display:flex;flex-wrap:wrap;align-items:stretch;gap:14px 18px}
+.fill label{align-self:center;white-space:nowrap}
+.fill input{flex:1 1 320px;border:0;border-radius:0;background:var(--ink);color:var(--paper);padding:.18em .3em .14em;text-transform:uppercase;letter-spacing:inherit;caret-color:var(--red);outline-offset:4px}
+.fill input::placeholder{color:#8D8A84;opacity:1}
+.fill .btn{min-height:64px} .fill p{font:500 18px/1.5 var(--b);letter-spacing:0;text-transform:none;margin-top:16px}
+@media (max-width:760px){.cols{grid-template-columns:1fr;gap:36px}.fill .btn{width:100%}}
+</style>
+<section class="nextup" id="next-up">
+  <h2>What we’re thinking about next</h2>
+  <div class="cols">
+    <div><h3>How to think about</h3><ul><li>Your idea</li><li>Fundraising</li><li>Luck</li><li>Marriage</li><li>Your 20s</li></ul></div>
+    <div><h3>How to think like</h3><ul><li>Charlie Munger</li><li>Jeff Bezos</li><li>Rick Rubin</li></ul></div>
+    <div><h3>How not to think about</h3><ul><li>Money</li><li>Investing</li><li>College</li></ul></div>
+  </div>
+  <form class="fill" id="fill" action="https://x.com/intent/post" method="get" target="_blank">
+    <div class="row"><label for="topic">How to think</label><input id="topic" name="topic" maxlength="60" autocomplete="off" placeholder="about anything"><button class="btn" type="submit">Ask for it on X</button></div>
+    <p id="fill-note">Fill in the blank. It opens a post to @thehowtothink for you to send.</p>
+  </form>
+</section>
+
+<style>
+.pod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);align-items:center;gap:clamp(32px,5vw,88px);padding-block:0;padding-right:0;background:#0B0B0B}
+.pod div{padding-block:clamp(56px,8vw,120px)} .pod h2{font-size:clamp(44px,6vw,88px)}
+.pod p{margin-top:28px;font-size:clamp(18px,1.5vw,21px);color:var(--soft);max-width:480px} .pod p+p{margin-top:18px;color:var(--paper);font-weight:600}
+.pod img{width:100%;height:100%;max-height:860px;object-fit:cover;object-position:50% 20%}
+@media (max-width:760px){.pod{grid-template-columns:1fr;padding:0;gap:0} .pod div{padding:44px 20px 72px} .pod img{order:-1;aspect-ratio:1}}
+</style>
+<section class="pod" id="podcast">
+  <div><h2>Then we sit down and talk</h2>
+  <p>A minute is enough to change your mind about something. It isn’t enough to learn how someone else’s works. So the podcast is long conversations with founders, and with people from politics, fitness, psychology and more, about how they actually think.</p>
+  <p>In the works. Follow along to hear the first one.</p></div>
+  <img src="home/studio.webp" width="796" height="890" loading="lazy" alt="A dark studio with two chairs, two microphones and a lit How to Think sign on the wall">
+</section>
+
+<style>
+.tools{background:var(--paper);color:var(--ink);--acc:var(--green)}
+.tools>p{font-size:clamp(19px,1.7vw,22px);max-width:560px;margin-top:22px;color:#4A4843}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px clamp(32px,5vw,80px);margin-top:clamp(48px,6vw,88px)}
+.pair article{display:flex;flex-direction:column;align-items:flex-start;border-top:4px solid var(--ink);padding-top:26px}
+.pair h3{font-size:clamp(52px,7.4vw,104px);line-height:1.04} .pair h3 .bar{display:table}
+.pair p{margin:24px 0 28px;max-width:460px;color:#4A4843}
+.show{width:100%;margin-top:auto;margin-bottom:30px}
+.vs{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:center;font-weight:600}
+.vs i{display:block;height:26px;background:var(--ink)} .vs .win i{background:var(--green)} .vs>div{display:contents} .vs b{font:900 26px/1 var(--d)}
+.checks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px} .checks li{font-weight:600;font-size:16px;line-height:1.25}
+.checks li::before{content:"";display:block;aspect-ratio:1;max-height:62px;width:100%;margin-bottom:10px;box-shadow:inset 0 0 0 3px var(--ink)}
+.show small{display:block;margin-top:14px;font-size:16px;color:#65625C}
+.tools .btn{background:var(--ink);color:var(--paper)} .tools .btn:hover{background:#333}
+@media (max-width:760px){.pair{grid-template-columns:1fr}.checks li{font-size:14px}}
+</style>
+<section class="tools" id="tools">
+  <h2>Two tools for two big calls</h2>
+  <p>Free, and there’s nothing to buy. Each one asks a few honest questions and gives you a straight answer.</p>
+  <div class="pair">
+    <article><h3>Should I <span class="bar">move?</span></h3>
+      <p>Pick any two places and what matters most to you. It adds up what you’d gain and what you’d lose, taxes included.</p>
+      <div class="show"><div class="vs"><div class="win"><span>California</span><i style="width:100%"></i><b>47</b></div><div><span>Oklahoma</span><i style="width:97.9%"></i><b>46</b></div></div><small>California to Oklahoma on $100,000 a year: stay.</small></div>
+      <a class="btn" href="https://thehowtothink.com/move/">Find out if you should move</a></article>
+    <article><h3>Should I <span class="bar">build?</span></h3>
+      <p>Tell it your startup idea. It shows what building it would cost you, what you’d need to raise and what will slow you down first.</p>
+      <div class="show"><ul class="checks"><li>Runway</li><li>A builder</li><li>The years</li><li>First check</li><li>Proof</li></ul><small>Five checks before you quit your job.</small></div>
+      <a class="btn" href="https://thehowtothink.com/build/">Find out if you should build</a></article>
+  </div>
+</section>
+
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line);padding:clamp(48px,6vw,80px) var(--pad) 40px}
+.foot .disp{font-size:min(8.3vw,104px);white-space:nowrap} .foot .bar{width:2.2em;height:.86em;vertical-align:-.09em;padding:0;margin-left:.22em}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 28px;margin-top:40px;font-weight:600} .foot nav a{padding:8px 0;text-underline-offset:5px}
+.foot small{display:block;margin-top:24px;font-size:15px;color:var(--dim)}
+</style>
+<footer class="foot">
+  <div class="disp" role="img" aria-label="How to Think">How to think<span class="bar"></span><span class="cur"></span></div>
+  <nav aria-label="Links"><a href="https://www.instagram.com/thehowtothink/">Instagram</a><a href="https://www.youtube.com/@thehowtothink">YouTube</a><a href="https://x.com/thehowtothink">X</a><a href="https://thehowtothink.com/move/">Should I Move</a><a href="https://thehowtothink.com/build/">Should I Build</a></nav>
+  <small>Opinions, not financial, tax or legal advice.</small>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), wait=ms=>new Promise(r=>setTimeout(r,ms));
+/* the blank fills itself once through these, then rests empty */
+const TOPICS=[['Like Warren Buffett','buffett','--orange'],['About negotiations','negotiations','--red'],['About the curve','curve','--green'],['Like MrBeast','mrbeast','--orange'],['About startups','startups','--green']];
+const hero=$('hero'),blank=$('blank'),box=$('print'),stop=$('stop'),rest=box.firstElementChild;
+let live=true;
+const show=im=>{for(const x of box.children)x.classList.toggle('on',x===im)};
+const accent=v=>hero.style.setProperty('--acc',`var(${v})`);
+const home=()=>{blank.textContent='';accent('--red');show(rest);stop.style.visibility='hidden'};
+async function play(){
+  const ims=TOPICS.map(([,f])=>{const i=new Image;i.alt='';i.src=`home/p_${f}.webp`;box.append(i);return i});
+  await wait(1600); if(!live)return; stop.style.visibility='visible';
+  for(const [n,[t,,c]] of TOPICS.entries()){
+    await ims[n].decode().catch(()=>{});
+    if(!live)return; accent(c);show(ims[n]);
+    for(let k=1;k<=t.length;k++){if(!live)return;blank.textContent=t.slice(0,k);await wait(48)}
+    await wait(2300);
+    for(let k=t.length-1;k>=0;k--){if(!live)return;blank.textContent=t.slice(0,k);await wait(18)}
+    await wait(160);
+  }
+  if(live)home();
+}
+stop.addEventListener('click',()=>{live=false;home()});
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)play();
+
+const reel=$('reel'),step=d=>reel.scrollBy({left:d*(reel.firstElementChild.offsetWidth+14)*Math.max(1,Math.floor(reel.clientWidth/360)),behavior:'smooth'});
+$('prev').addEventListener('click',()=>step(-1)); $('next').addEventListener('click',()=>step(1));
+
+const form=$('fill'),inp=$('topic');
+form.addEventListener('submit',e=>{
+  e.preventDefault(); const t=inp.value.trim().replace(/^how to think\s+/i,'');
+  if(!t){$('fill-note').textContent='Type a topic first, like about money or like Steve Jobs.';inp.focus();return}
+  const a=document.createElement('a');a.target='_blank';a.rel='noopener';
+  a.href='https://x.com/intent/post?text='+encodeURIComponent(`@thehowtothink do How to Think ${t}`);document.body.append(a);a.click();a.remove();
+});
+}
+</script>
+</body>
+</html>
