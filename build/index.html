@@ -98,7 +98,7 @@ a{color:inherit} button,input,textarea{font:inherit;color:inherit} [hidden]{disp
 .card-o[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--ink)} .card-o[aria-pressed=true] span{color:var(--ink)}
 </style>
 <section class="scr" id="s-type" data-scr hidden>
-  <p class="kick" id="type-kick">2 of 8</p>
+  <p class="kick" id="type-kick">2 of 9</p>
   <h2 class="qh disp" tabindex="-1" data-focus>What kind of company is it?</h2>
   <p class="qs" id="type-s">Pick the closest. It sets your bottlenecks and how you would fund it.</p>
   <div class="cards" id="types" role="group" aria-label="Kind of company"></div>
@@ -128,7 +128,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;background:var(--acc)
 .run{font-size:18px;margin:18px 0 0} .run b{color:var(--acc)}
 </style>
 <section class="scr wide" id="s-money" data-scr hidden>
-  <p class="kick">3 of 8</p>
+  <p class="kick">3 of 9</p>
   <h2 class="qh disp" tabindex="-1" data-focus>Now, <span class="bar">the price.</span></h2>
   <p class="qs">Starting means giving up your pay. Set these to your numbers. Rough is fine.</p>
   <div class="mgrid">
@@ -292,6 +292,11 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
     <div class="co-b"><button type="button" class="chip" id="co-go" hidden></button><span class="cap" id="co-err"></span></div>
   </section>
 
+  <section class="blk" id="di-s" aria-labelledby="h-di">
+    <div class="bh"><h2 class="disp" id="h-di">Distribution, <span class="bar">honestly</span></h2><p class="by" id="di-by"></p></div>
+    <div class="tg" id="di" aria-live="polite"></div>
+  </section>
+
   <section class="blk" aria-labelledby="h-yrs">
     <div class="bh"><h2 class="disp" id="h-yrs">Five years, <span class="bar">as I see it</span></h2></div>
     <ol class="yrs" id="pl-yrs"></ol>
@@ -425,6 +430,8 @@ body[data-view=quiz] .after{display:none}
       <li>Friends and family: a 2014 Kauffman Foundation survey, as cited by <a href="https://www.svb.com/blogs/lewis-hower/raising-startup-funds-friends-and-family" target="_blank" rel="noopener">Silicon Valley Bank</a>.</li>
       <li>Airbnb’s first engineer: <a href="https://www.ycombinator.com/companies/airbnb" target="_blank" rel="noopener">Y Combinator</a>. AI and code: <a href="https://techcrunch.com/2025/03/06/a-quarter-of-startups-in-ycs-current-cohort-have-codebases-that-are-almost-entirely-ai-generated" target="_blank" rel="noopener">TechCrunch</a> on the Winter 2025 batch, and <a href="https://www.techspot.com/community/topics/y-combinator-ceo-says-vibe-coding-is-rewriting-the-rules-of-startup-success.291232/" target="_blank" rel="noopener">Garry Tan</a> on who still has to debug it.</li>
     </ul></details>
+  <details><summary>Does distribution change the answer?</summary>
+    <p>Not the score. Build it, Build on the side and Keep compounding still come from the five checks. If you have not thought about distribution, we say so right under the answer, because it is the gap most likely to hurt you later. The advice is our opinion, for your kind of company.</p></details>
   <details><summary>How do you pick the similar companies?</summary>
     <p>We keep a short list of real companies and match it to the words in your idea. If nothing matches, you see well known companies of the same kind. The bar has four steps: raising, growing, worth over $1 billion, then sold or public. Every fact carries its date and its source, checked on December 21, 2026. Private valuations are what investors agreed to on that date, not what the company would sell for today.</p></details>
   <details><summary>What is left out?</summary>
@@ -745,10 +752,10 @@ const E = window.SIS, $ = id => document.getElementById(id), usd = E.usd, k1 = E
 const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const SITE = 'thehowtothink.com/build';
-const STEPS = ['idea', 'type', 'money', 'deps', 'build', 'proof', 'checks', 'years'];
+const STEPS = ['idea', 'type', 'money', 'deps', 'build', 'proof', 'dist', 'checks', 'years'];
 const NUMS = { pay: [0, 5000000], saved: [0, 100000000], spend: [0, 1000000] };
-const state = { step: 'idea', idea: '', type: null, pay: 100000, saved: 30000, spend: 4000, yrs: 4, deps: null, build: null, proof: null, checks: null, years: null, chat: [] };
-const answers = () => ({ pay: state.pay, saved: state.saved, spend: state.spend, type: state.type || 'soft', build: state.build, years: state.years, deps: state.deps, checks: state.checks, proof: state.proof, yrs: state.yrs, fpay: 0 });
+const state = { step: 'idea', idea: '', type: null, pay: 100000, saved: 30000, spend: 4000, yrs: 4, deps: null, build: null, proof: null, dist: null, checks: null, years: null, chat: [] };
+const answers = () => ({ pay: state.pay, saved: state.saved, spend: state.spend, type: state.type || 'soft', build: state.build, years: state.years, deps: state.deps, checks: state.checks, proof: state.proof, dist: state.dist, yrs: state.yrs, fpay: 0 });
 const parse = v => { const n = parseInt(String(v).replace(/[^0-9]/g, ''), 10); return isNaN(n) ? 0 : n; };
 const short = (s, n) => { s = String(s).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
 const save = () => { try { self.claude?.hot?.snapshot?.(() => state); } catch (e) { /* nothing to keep */ } };
@@ -758,6 +765,7 @@ const QS = {
   deps: { h: 'Who relies on your income?', s: 'This sets how long your savings need to last.', o: [['me', 'Just me'], ['partner', 'Me and a partner'], ['kids', 'My kids too']] },
   build: { h: 'Can you build the first version yourself?', s: 'The first bottleneck is almost always technical.', o: [['yes', 'Yes, I can build it'], ['co', 'A cofounder can'], ['not', 'Not yet']] },
   proof: { h: 'Has anyone paid you for it yet?', s: 'Money, not compliments.', o: [['yes', 'Yes, someone has paid'], ['said', 'People said they would'], ['not', 'Not yet']] },
+  dist: { h: 'How will people find you?', s: 'Anyone can build now. Getting it in front of people is the hard part.', o: [['own', 'I already have an audience'], ['test', 'I tested a channel and it works'], ['plan', 'I have a plan, not tested yet'], ['none', 'I haven’t thought about it']] },
   checks: { h: 'Who writes the first check?', s: 'First money usually comes from people who know you.', o: [['me', 'Me, from my savings'], ['ff', 'Friends and family'], ['inv', 'An investor I know'], ['none', 'Nobody yet']] },
   years: { h: 'Can you give it three to five years, full time?', s: 'The last question is the one that matters most.', o: [['yes', 'Yes. All in.'], ['part', 'Part time first'], ['unsure', 'I’m not sure']] }
 };
@@ -765,6 +773,7 @@ const QUIP = {
   deps: (v, a) => { const r = E.runway(Object.assign({}, a, { deps: v })); return { me: 'Just you. ', partner: 'Then this is their decision too. ', kids: 'Then you need the longest runway of anyone. ' }[v] + 'The bar is ' + r.t + ' months of costs. You have ' + E.months(r.m) + '.'; },
   build: v => ({ yes: 'Good. The first bottleneck is technical, and you can clear it.', co: 'Then they’re the most important person in this company.', not: 'Then that’s bottleneck one. AI makes it smaller. It doesn’t make it go away.' })[v],
   proof: v => ({ yes: 'That’s the strongest signal there is.', said: 'Saying isn’t paying. But it’s a start.', not: 'Then that’s what the next 30 days are for.' })[v],
+  dist: v => ({ own: 'Most founders would trade a round for that.', test: 'One channel that works beats ten that might.', plan: 'A plan is a guess until a stranger shows up.', none: 'Honest. Most people skip this one. I’ll come back to it.' })[v],
   checks: v => ({ me: 'Then you’re the first investor. Spend it like one.', ff: 'Be all in before you take it. You’ll sit across from them at dinner for the rest of your life.', inv: 'Make them money, and they’ll come back with a bigger check.', none: 'Fundraising is relationships that compound. Start the first one this week.' })[v],
   years: v => ({ yes: 'That’s the price. Most people never pay it.', part: 'Fine for proving it. Not for building it.', unsure: 'Honest. That might be the most important answer here.' })[v]
 };
@@ -880,7 +889,7 @@ function choose(k, v) {
 /* thinking: a short pause, one line at a time; a tap skips it */
 function thinkLines(a) {
   const pr = E.price(a), rw = E.runway(a), ty = E.type(a.type);
-  return [state.idea ? 'Reading your idea' : 'Picturing a ' + ty.noun, pr.total < 1 ? 'Pricing your time' : 'Pricing ' + a.yrs + ' years of ' + usd(a.pay) + ' a year', 'Counting ' + E.months(rw.m) + ' of runway', 'Mapping the bottlenecks of a ' + ty.noun, 'Working out what you’d need to raise', 'Weighing five honest answers'];
+  return [state.idea ? 'Reading your idea' : 'Picturing a ' + ty.noun, pr.total < 1 ? 'Pricing your time' : 'Pricing ' + a.yrs + ' years of ' + usd(a.pay) + ' a year', 'Counting ' + E.months(rw.m) + ' of runway', 'Mapping the bottlenecks of a ' + ty.noun, 'Working out what you’d need to raise', 'Weighing six honest answers'];
 }
 function think() {
   if (STEPS.some(k => k !== 'idea' && k !== 'money' && !state[k])) { show(STEPS.find(k => k !== 'idea' && k !== 'money' && !state[k])); return; }
@@ -956,7 +965,7 @@ function drawResult(fresh) {
   $('v-route').textContent = state.idea ? 'Should I build “' + short(state.idea, 110) + '”?' : 'Should I build a ' + ty.noun + '?';
   if (fresh) $('v-word').dataset.w = '';
   typeWord($('v-word'), E.WORD[v]);
-  $('v-brief').textContent = E.brief(a);
+  $('v-brief').textContent = E.brief(a) + (a.dist === 'none' ? ' And work out how people will find you.' : '');
 
   $('h-ready').textContent = 'Ready on ' + n + ' of 5';
   $('rd').innerHTML = readyRows(a).map(x => '<li class="s' + (x.s === 1 ? '1' : x.s === 0.5 ? '5' : '0') + '">' + ic(x.ic) + '<p><b>' + esc(x.t) + '</b><span>' + esc(x.v) + '</span></p><em>' + STATUS(x.s) + '</em></li>').join('');
@@ -1069,6 +1078,7 @@ function facts(a) {   // what the tool worked out, in words Claude can use
     { yes: 'They can build the first version themselves.', co: 'A cofounder can build the first version.', not: 'Nobody on the team can build the first version yet.' }[a.build],
     { yes: 'Someone has already paid them for it.', said: 'People said they would pay, but nobody has yet.', not: 'Nobody has paid yet.' }[a.proof],
     { me: 'They would fund it from their own savings.', ff: 'Friends and family would write the first checks.', inv: 'An investor they know would write the first check.', none: 'Nobody has offered to back them yet.' }[a.checks],
+    { own: 'Distribution: they already have an audience.', test: 'Distribution: they tested one channel and it works.', plan: 'Distribution: they have a plan but have not tested it.', none: 'Distribution: they have not thought about how people will find it.' }[a.dist],
     { yes: 'They can give it three to five years, full time.', part: 'They would start part time.', unsure: 'They are not sure they can give it three to five years.' }[a.years]
   ].join(' ');
   const miss = L.filter(x => x.s < 1).map(x => x.t.toLowerCase() + ' (' + x.tag.toLowerCase() + ')');
@@ -1095,13 +1105,14 @@ const BELIEFS = [
   '2. A startup is one bottleneck after another. The first is usually technical: making the first version. AI makes it smaller. It does not make it go away.',
   '3. You have to be ready to give it three to five years, full time. It feels like chewing glass. You cannot do it halfway.',
   '4. The first money usually comes from people who know you. Be all in before you take it, then make them money. Fundraising is relationships that compound.',
-  '5. Knowledge and tools are everywhere now. What wins is taste, context and edge.'
+  '5. Knowledge and tools are everywhere now. What wins is taste, context and edge.',
+  '6. Anyone can build now, so distribution decides. The fastest way to an audience is to stand next to someone who already has one, and give their people something.'
 ].join('\n');
 function takePrompt(a) {
   return [
     'You write the personal part of a result in "Should I Build?", a free tool from How to Think, a show about how to think. Someone just told it their startup idea and answered its questions. Write to them as "you", like a founder who has built and sold companies, talking over coffee: warm, direct and specific. Use what they told you. Every piece of advice must fit this idea, never generic startup advice. Be brief.',
     '', BELIEFS, '', facts(a), '',
-    'Reply with exactly seven lines and nothing else. Each line is one JSON object, in this order. Stay inside the word limits: every extra word costs the reader.',
+    'Reply with exactly eight lines and nothing else. Each line is one JSON object, in this order. Stay inside the word limits: every extra word costs the reader.',
     '{"k":"brilliant","t":"What is genuinely brilliant about this idea. At most 16 words."}',
     '{"k":"truth","t":"An honest read of whether they are ready, from their own answers. At most 20 words. It must agree with the answer above."}',
     '{"k":"bottleneck","h":"Their first bottleneck for this idea, 2 to 4 words","t":"How to clear it. At most 14 words."}',
@@ -1109,19 +1120,21 @@ function takePrompt(a) {
     '{"k":"money","h":"The money call for this idea, 2 to 5 words","t":"How much, when and why. At most 16 words."}',
     '{"k":"steps","a":["First thing to do in the next 30 days, at most 7 words","Second","Third"]}',
     '{"k":"question","t":"The one hard question they must answer before they start. At most 12 words."}',
+    '{"k":"dist","honest":"An honest take on their distribution, from their answer about how people will find them. Name the gap plainly if there is one. At most 22 words.","h":"The one channel to start with for this idea (or the next one, if they already have one that works), 2 to 5 words","t":"How to use it. At most 14 words.","borrow":"Whose existing audience they could borrow, as specific as possible. At most 12 words.","trap":"The distribution mistake founders of this kind of company make. At most 12 words.","test":"One test they can run this week, starts with a verb. At most 8 words."}',
     '',
     'Rules: plain words inside the JSON strings, no markdown. Never use dashes or hyphens of any kind: write "to" for ranges and split compound words. Each step starts with a verb. No emoji. Promise nothing. Do not restate the price of the idea, the runway or the raise; the page shows them. Do not invent statistics, or facts about real companies or people. If the idea is unclear or missing, say so kindly and give advice for their kind of company.'
   ].join('\n');
 }
 
 let TAKE = { key: '', src: 'idle', d: {}, err: '', retry: false }, takeCtl = null, waitT = 0;
-const keyOf = a => JSON.stringify([state.idea, a.type, a.pay, a.saved, a.spend, a.yrs, a.deps, a.build, a.proof, a.checks, a.years]);
+const keyOf = a => JSON.stringify([state.idea, a.type, a.pay, a.saved, a.spend, a.yrs, a.deps, a.build, a.proof, a.dist, a.checks, a.years]);
 const jsonOf = s => { s = String(s).trim(); const i = s.indexOf('{'), j = s.lastIndexOf('}'); if (i < 0 || j <= i) return null; try { return JSON.parse(s.slice(i, j + 1)); } catch (e) { return null; } };
 function take1(o) {
   if (!o || typeof o !== 'object') return;
   const k = String(o.k || '');
   if (k === 'steps') { const a = Array.isArray(o.a) ? o.a : Array.isArray(o.t) ? o.t : null; const s = a ? a.slice(0, 3).map(x => clean(x, 90)).filter(Boolean) : []; if (s.length) TAKE.d.steps = s; }
   else if (k === 'bottleneck' || k === 'customer' || k === 'money') { const h = clean(o.h, 60), t = clean(o.t, 180); if (h || t) TAKE.d[k] = { h, t }; }
+  else if (k === 'dist') { const v = readDist(o); if (v) TAKE.d.dist = v; }
   else if (TKK.includes(k)) { const t = clean(o.t, 220); if (t) TAKE.d[k] = t; }
   else return;
   paintTake();
@@ -1146,7 +1159,7 @@ async function runTake(force) {
     const r = await s(takePrompt(a), { signal: ctl.signal, onText: eat });
     if (ctl !== takeCtl) return;
     if (pending.trim()) take1(jsonOf(pending));
-    if (Object.keys(TAKE.d).length < TK.length) parseAll(r && r.text);
+    if (Object.keys(TAKE.d).length < TK.length + 1) parseAll(r && r.text);
     finishTake(a, ctl, Object.keys(TAKE.d).length ? '' : 'invalid_json');
   } catch (e) {
     if (ctl !== takeCtl) return;
@@ -1169,6 +1182,7 @@ function finishTake(a, ctl, code) {
   paintTake(); save();
 }
 function paintTake() {
+  paintDist();
   const g = $('tg'); if (!g) return;
   if (!g.firstChild) g.innerHTML = TK.map(x => '<div class="tk' + (x.c ? ' ' + x.c : '') + '" data-k="' + x.k + '"><p class="lb">' + ic(x.ic) + esc(x.l) + '</p><div class="tc"></div></div>').join('');
   const wait = TAKE.src === 'wait';
@@ -1190,6 +1204,38 @@ function paintTake() {
     else { const W = ['Claude is reading your idea', 'Looking for what’s brilliant', 'Finding your first bottleneck', 'Picturing your first customer', 'Working out the money']; let i = 0; $('take-by').textContent = W[0]; waitT = setInterval(() => { i = (i + 1) % W.length; $('take-by').textContent = W[i]; }, 2400); }
   } else $('take-by').textContent = TAKE.src === 'rules' ? 'Built from your answers' : TAKE.src === 'claude' ? 'Written for you by Claude' : '';
   $('take-err').hidden = !TAKE.err; $('take-err-t').textContent = TAKE.err; $('take-retry').hidden = !TAKE.retry;
+}
+
+/* distribution: how people will find it. Our take first; Claude rewrites it for the exact idea */
+const STAND = {
+  own: ['You have the hard part', 'Most people build first and look for an audience later. Now check that they want this, not just you.'],
+  test: ['One channel works', 'Good. Don’t add a second yet. Push this one until it stops growing.'],
+  plan: ['A plan, not proof', 'It isn’t a channel until a stranger comes through it. Test it before you build more.'],
+  none: ['This is your gap', 'If nobody finds it, it doesn’t matter how good it is. Solve this before you build anything else.']
+};
+const DIST = {
+  soft: { h: 'Sell by hand first', t: 'Go where your users already talk. One forum, one group, one newsletter.', borrow: 'The newsletter or creator your users already trust.', trap: 'A launch day is a spike. It isn’t a channel.', test: 'Message 20 users. Count the replies.' },
+  market: { h: 'One city, one niche', t: 'Sign up sellers by hand. They bring the first buyers.', borrow: 'Your sellers. Each one already has customers.', trap: 'Buying both sides with ads. You pay twice.', test: 'Ask ten sellers to send one customer each.' },
+  goods: { h: 'One shelf or one creator', t: 'Win one store, one market stall or one creator before you chase ten.', borrow: 'A creator whose followers already buy this kind of thing.', trap: 'Big retail too early. What doesn’t sell gets pulled.', test: 'Send ten creators a sample.' },
+  hard: { h: 'Pilots, not press', t: 'Name ten buyers. Get one to test version one with you.', borrow: 'The distributor who already sells to your buyer.', trap: 'Waiting until it’s finished to start selling.', test: 'Get three buyers on a call.' },
+  service: { h: 'Referrals, on purpose', t: 'Ask every happy client for one name, the day you deliver.', borrow: 'Someone who serves the same client and doesn’t compete with you.', trap: 'Word of mouth with no ask. That’s hoping.', test: 'Ask five people you’ve helped for one name.' },
+  local: { h: 'The street, then the map', t: 'Walk ins, your map listing and reviews come first. Followers come later.', borrow: 'The gym, school or office next door. Trade customers.', trap: 'Cheap rent where nobody walks past.', test: 'Count who walks past at your hours.' },
+  creator: { h: 'One platform, one list', t: 'Win on one platform. Move people to an email list you own.', borrow: 'A bigger creator in your niche. Get on their show first.', trap: 'Posting everywhere, and owning none of it.', test: 'Pitch five shows your audience follows.' }
+};
+const DK = [['stand', 'eye', 'Where you stand', 'w2'], ['chan', 'pin', 'Your first channel'], ['borrow', 'users', 'Borrow this audience'], ['trap', 'shield', 'The trap'], ['test', 'goal', 'Test it this week', 'q']];
+function fbDist(a) { const s = STAND[a.dist] || STAND.none, d = DIST[E.type(a.type).id]; return { stand: { h: s[0], t: s[1] }, chan: { h: d.h, t: d.t }, borrow: d.borrow, trap: d.trap, test: d.test }; }
+function readDist(o) {
+  const a = answers(), f = fbDist(a), c = (v, n) => typeof v === 'string' ? clean(v, n) : '', st = c(o.honest, 200), ch = c(o.h, 60), ct = c(o.t, 180);
+  if (!st && !ch) return null;
+  return { stand: { h: f.stand.h, t: st || f.stand.t }, chan: ch && ct ? { h: ch, t: ct } : f.chan, borrow: c(o.borrow, 160) || f.borrow, trap: c(o.trap, 160) || f.trap, test: c(o.test, 90) || f.test };
+}
+function paintDist() {
+  const g = $('di'); if (!g) return;
+  const v = TAKE.d.dist, wait = TAKE.src === 'wait' && !v, d = v || fbDist(answers()), sig = wait ? 'wait' : JSON.stringify([answers().dist, d]);
+  $('di-by').textContent = wait ? 'Claude is thinking about how people find this' : '';
+  if (g.dataset.sig === sig) return; g.dataset.sig = sig;
+  g.innerHTML = DK.map(([k, i, l, c]) => { const x = d[k]; return '<div class="tk' + (c ? ' ' + c : '') + '"><p class="lb">' + ic(i) + esc(k === 'chan' && (answers().dist === 'own' || answers().dist === 'test') ? 'When you need a second' : l) + '</p><div class="tc">' + (wait ? '<i class="skl"></i><i class="skl"></i>' : typeof x === 'object' ? '<p class="h">' + esc(x.h) + '</p><p class="t">' + esc(x.t) + '</p>' : '<p class="t">' + esc(x) + '</p>') + '</div></div>'; }).join('');
+  if (!wait) popIn([].slice.call(g.children), 0);
 }
 
 /* similar companies: our checked list first; Claude can search the web for the exact idea */
@@ -1238,7 +1284,7 @@ async function findCo() {
 let chatCtl = null;
 const ht = o => o ? [o.h, o.t].filter(Boolean).join('. ') : '';
 function chatRules() {
-  const d = TAKE.d || {}, tk = TAKE.src === 'claude' ? ['Why it is brilliant: ' + (d.brilliant || ''), 'Honestly: ' + (d.truth || ''), 'First bottleneck: ' + ht(d.bottleneck), 'First customer: ' + ht(d.customer), 'The money: ' + ht(d.money), 'Next 30 days: ' + (d.steps || []).join('; '), 'The question to answer first: ' + (d.question || '')].join('\n') : '';
+  const d = TAKE.d || {}, tk = TAKE.src === 'claude' ? ['Why it is brilliant: ' + (d.brilliant || ''), 'Honestly: ' + (d.truth || ''), 'First bottleneck: ' + ht(d.bottleneck), 'First customer: ' + ht(d.customer), 'The money: ' + ht(d.money), 'Next 30 days: ' + (d.steps || []).join('; '), 'The question to answer first: ' + (d.question || ''), d.dist ? 'Distribution: ' + ht(d.dist.stand) + ' First channel: ' + ht(d.dist.chan) + ' Borrow: ' + d.dist.borrow + ' Trap: ' + d.dist.trap : ''].join('\n') : '';
   return ['You are the adviser inside "Should I Build?", a free tool from How to Think, a show about how to think. This person used the tool and now asks you questions. Answer like a founder who has built and sold companies: warm, direct and specific to their idea and their numbers. Under 80 words, short sentences. Plain text, no markdown, no bullet points unless they ask for steps. Never use dashes or hyphens of any kind. Do not invent statistics, or facts about real companies or people. This is not financial, legal or tax advice; say so in one short line only when they ask you to decide something about money, law or taxes.',
     '', BELIEFS, '', facts(answers()), tk ? '\nWhat you already told them:\n' + tk : '', '', 'Their questions follow.'].join('\n');
 }
@@ -1301,6 +1347,7 @@ function buildStory() {
     slide('paper', 'Your runway', esc(E.up(E.months(rw.m))), sub('Our bar is ' + rw.t + ' months. ' + (rw.short > 0 ? 'You are ' + usd(rw.short) + ' short.' : 'You clear it.'))),
     slide('dark', 'What I think you’ll need to raise', pl.raised ? esc(pl.big) : 'Nothing', sub(pl.raised ? 'Over five years, on the usual path. You would end up with about ' + Math.round(pl.end * 100) + '% of the company.' : 'Fund it from savings, then from profit. You keep all of it.')),
     bn ? slide('green', 'Your first bottleneck', esc(bn.h), sub(esc(firstSentence(bn.t)))) : '',
+    slide('dark', 'How people find me', esc((TAKE.d.dist || fbDist(a)).chan.h), sub(esc((TAKE.d.dist || fbDist(a)).stand.t))),
     '<div class="st-slide st-paper"><p class="st-l">Ready on ' + n + ' of 5</p><ul class="st-list">' + L.map(x => '<li' + (x.s === 1 ? ' class="on"' : '') + '><span>' + x.tag + '</span>' + esc(x.t) + '</li>').join('') + '</ul></div>',
     '<div class="st-slide st-' + TONE[v] + ' st-end"><p class="st-l">My answer</p><p class="st-b st-v disp">' + esc(word) + '</p>' + sub(v === 2 ? 'My idea costs ' + k1(pr.total) + '. I am ready to pay it.' : v === 1 ? 'My idea costs ' + k1(pr.total) + '. I will prove it on the side first.' : 'My idea costs ' + k1(pr.total) + '. I am keeping my pay and investing it, for now.') + '</div>'
   ].filter(Boolean);
@@ -1309,7 +1356,7 @@ function buildStory() {
 function fullText() {
   const a = answers(), ty = E.type(a.type), pr = E.price(a), rw = E.runway(a), v = E.verdict(a), n = E.ready(E.checks(a)), pl = E.plan(a), d = TAKE.d || {};
   return [state.idea ? 'Should I build “' + state.idea + '”?' : 'Should I build a ' + ty.noun + '?', 'My answer: ' + E.WORD[v] + '. Ready on ' + n + ' of 5.', 'My idea costs ' + E.cash(pr.total) + '. Runway: ' + E.months(rw.m) + '.', 'To raise: ' + (pl.raised ? E.cash(pl.raised) + ' over five years' : 'nothing') + '.',
-    d.bottleneck && d.bottleneck.h ? 'First bottleneck: ' + d.bottleneck.h + '.' : '', d.customer && d.customer.h ? 'First customer: ' + d.customer.h + '.' : '', d.steps ? 'Next 30 days: ' + d.steps.map((s, i) => (i + 1) + ') ' + s).join(' ') : '', d.question ? 'Answer this first: ' + d.question : '', KINS.rows.length ? 'Already there: ' + KINS.rows.map(r => r.n + ' (' + r.f.replace(/\.$/, '') + ')').join('; ') + '.' : '', 'Should I Build, a free How to Think tool: ' + SITE].filter(Boolean).join('\n');
+    d.bottleneck && d.bottleneck.h ? 'First bottleneck: ' + d.bottleneck.h + '.' : '', d.customer && d.customer.h ? 'First customer: ' + d.customer.h + '.' : '', d.steps ? 'Next 30 days: ' + d.steps.map((s, i) => (i + 1) + ') ' + s).join(' ') : '', d.question ? 'Answer this first: ' + d.question : '', 'Distribution: ' + (d.dist || fbDist(a)).chan.h + '. This week: ' + (d.dist || fbDist(a)).test, KINS.rows.length ? 'Already there: ' + KINS.rows.map(r => r.n + ' (' + r.f.replace(/\.$/, '') + ')').join('; ') + '.' : '', 'Should I Build, a free How to Think tool: ' + SITE].filter(Boolean).join('\n');
 }
 function showSlide(i) {
   stI = Math.max(0, Math.min(story.length - 1, i)); clearTimeout(stT); const last = stI === story.length - 1;
@@ -1380,7 +1427,7 @@ function wire() {
 
 function start(saved) {   // put back what the viewer had
   saved = saved && typeof saved === 'object' ? saved : {};
-  const ok = { type: E.TYPES.map(t => t.id), build: ['yes', 'co', 'not'], years: ['yes', 'part', 'unsure'], deps: ['me', 'partner', 'kids'], checks: ['me', 'ff', 'inv', 'none'], proof: ['yes', 'said', 'not'] };
+  const ok = { type: E.TYPES.map(t => t.id), build: ['yes', 'co', 'not'], years: ['yes', 'part', 'unsure'], deps: ['me', 'partner', 'kids'], checks: ['me', 'ff', 'inv', 'none'], proof: ['yes', 'said', 'not'], dist: ['own', 'test', 'plan', 'none'] };
   {
     Object.keys(ok).forEach(k => { if (ok[k].includes(saved[k])) state[k] = saved[k]; });
     Object.keys(NUMS).forEach(k => { const v = saved[k]; if (typeof v === 'number' && v >= NUMS[k][0] && v <= NUMS[k][1]) state[k] = v; });
@@ -1393,8 +1440,8 @@ function start(saved) {   // put back what the viewer had
   document.querySelectorAll('[data-ic]').forEach(el => el.insertAdjacentHTML('afterbegin', ic(el.dataset.ic, el.dataset.ic === 'play' ? 'f' : '')));
   wire();
   $('idea').value = state.idea; growIdea();
-  const done = ['type', 'deps', 'build', 'proof', 'checks', 'years'].every(k => state[k]);
-  if (state.step === 'result' && !done) state.step = 'idea';
+  const done = ['type', 'deps', 'build', 'proof', 'dist', 'checks', 'years'].every(k => state[k]);
+  if (state.step === 'result' && !done) state.step = ['deps', 'build', 'proof', 'checks', 'years'].every(k => state[k]) ? 'dist' : 'idea';
   if (state.step === 'result') { show('result', true); drawResult(false); runTake(); }
   else show(state.step, true);
   try { self.claude?.hot?.snapshot?.(() => state); } catch (e) { /* nothing to keep */ }
