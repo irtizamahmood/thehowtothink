@@ -1347,7 +1347,7 @@ function buildStory() {
     slide('paper', 'Your runway', esc(E.up(E.months(rw.m))), sub('Our bar is ' + rw.t + ' months. ' + (rw.short > 0 ? 'You are ' + usd(rw.short) + ' short.' : 'You clear it.'))),
     slide('dark', 'What I think you’ll need to raise', pl.raised ? esc(pl.big) : 'Nothing', sub(pl.raised ? 'Over five years, on the usual path. You would end up with about ' + Math.round(pl.end * 100) + '% of the company.' : 'Fund it from savings, then from profit. You keep all of it.')),
     bn ? slide('green', 'Your first bottleneck', esc(bn.h), sub(esc(firstSentence(bn.t)))) : '',
-    slide('dark', 'How people find me', esc((TAKE.d.dist || fbDist(a)).chan.h), sub(esc((TAKE.d.dist || fbDist(a)).stand.t))),
+    (x => a.dist === 'own' || a.dist === 'test' ? slide('dark', 'How people find me', a.dist === 'own' ? 'I have an audience' : 'One channel works', sub(esc(x.stand.t))) : slide('dark', 'How people will find me', esc(x.chan.h), sub(esc(x.chan.t))))(TAKE.d.dist || fbDist(a)),
     '<div class="st-slide st-paper"><p class="st-l">Ready on ' + n + ' of 5</p><ul class="st-list">' + L.map(x => '<li' + (x.s === 1 ? ' class="on"' : '') + '><span>' + x.tag + '</span>' + esc(x.t) + '</li>').join('') + '</ul></div>',
     '<div class="st-slide st-' + TONE[v] + ' st-end"><p class="st-l">My answer</p><p class="st-b st-v disp">' + esc(word) + '</p>' + sub(v === 2 ? 'My idea costs ' + k1(pr.total) + '. I am ready to pay it.' : v === 1 ? 'My idea costs ' + k1(pr.total) + '. I will prove it on the side first.' : 'My idea costs ' + k1(pr.total) + '. I am keeping my pay and investing it, for now.') + '</div>'
   ].filter(Boolean);
